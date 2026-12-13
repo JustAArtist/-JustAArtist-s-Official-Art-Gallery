@@ -137,13 +137,17 @@
       background: var(--red);
       color: white;
       font-weight: bold;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
     }
 
     .button:hover {
       opacity: 0.85;
+      box-shadow: 0 0 18px rgba(215, 38, 61, 0.45);
+      transform: translateY(-2px);
     }
 
-    /* Featured artwork on the homepage */
+    /* Featured artwork */
+
     .hero-art {
       min-height: 300px;
       padding: 20px;
@@ -154,6 +158,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .featured-content {
@@ -209,7 +214,8 @@
       overflow-wrap: anywhere;
     }
 
-    /* Main gallery section */
+    /* Gallery */
+
     section {
       padding: 65px 0;
       scroll-margin-top: 75px;
@@ -233,6 +239,7 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       cursor: pointer;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
     }
 
     .filters button.active,
@@ -254,6 +261,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 9px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .art-card[hidden] {
@@ -288,7 +296,8 @@
       font-size: 14px;
     }
 
-    /* JustAArtists Art Gallery link card */
+    /* Art gallery link card */
+
     .dictionary-card {
       display: flex;
       flex-direction: column;
@@ -309,9 +318,7 @@
       border-radius: 14px;
       position: relative;
       overflow: hidden;
-      transition:
-        transform 0.25s ease,
-        border-color 0.25s ease,
+      transition: transform 0.25s ease, border-color 0.25s ease,
         box-shadow 0.25s ease;
     }
 
@@ -405,6 +412,8 @@
       font-size: 13px;
     }
 
+    /* Responsive layout */
+
     @media (max-width: 700px) {
       nav {
         padding: 16px 0;
@@ -438,178 +447,143 @@
         grid-template-columns: 1fr;
       }
     }
-    
-/* ===== JUSTAARTIST ANIMATIONS ===== */
 
-/* Artwork cards gently lift and glow */
-.art-card,
-.artwork-card,
-.gallery-item,
-.featured-grid > *,
-.hero-art {
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    filter 0.3s ease;
-}
+    /* JustAArtist animations */
 
-@media (hover: hover) {
-  .art-card:hover,
-  .artwork-card:hover,
-  .gallery-item:hover,
-  .featured-grid > *:hover,
-  .hero-art:hover {
-    transform: translateY(-6px) scale(1.02);
-    box-shadow: 0 8px 28px rgba(215, 38, 61, 0.28);
-  }
-}
+    .art-card,
+    .artwork-card,
+    .gallery-item,
+    .featured-grid > * {
+      transition: transform 0.3s ease, box-shadow 0.3s ease,
+        filter 0.3s ease;
+    }
 
-/* Crimson glow for buttons */
-button,
-.btn,
-.button,
-a.button {
-  transition:
-    box-shadow 0.3s ease,
-    transform 0.3s ease,
-    background-color 0.3s ease;
-}
+    @media (hover: hover) {
+      .art-card:hover,
+      .artwork-card:hover,
+      .gallery-item:hover,
+      .featured-grid > *:hover,
+      .hero-art:hover {
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 8px 28px rgba(215, 38, 61, 0.28);
+      }
+    }
 
-@media (hover: hover) {
-  button:hover,
-  .btn:hover,
-  .button:hover,
-  a.button:hover {
-    box-shadow: 0 0 18px rgba(215, 38, 61, 0.45);
-    transform: translateY(-2px);
-  }
-}
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
 
-/* Smooth entrance when scrolling */
-.reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(22px);
-  transition:
-    opacity 0.7s ease,
-    transform 0.7s ease;
-}
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-.reveal-on-scroll.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
 
-/* Respect visitors who prefer reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+      }
+    }
 
-  .reveal-on-scroll {
-    opacity: 1;
-    transform: none;
-  }
-}
+    @keyframes crimsonFloat {
+      0% {
+        transform: translate3d(0, 15vh, 0);
+      }
 
-@keyframes crimsonFloat {
-  0% {
-    transform: translate3d(0, 15vh, 0);
-  }
-  50% {
-    transform: translate3d(18px, -8vh, 0);
-  }
-  100% {
-    transform: translate3d(-12px, -30vh, 0);
-  }
-}
+      50% {
+        transform: translate3d(18px, -8vh, 0);
+      }
 
+      100% {
+        transform: translate3d(-12px, -30vh, 0);
+      }
+    }
 
-/* ===== SMOOTH CRIMSON PAGE TRANSITION ===== */
+    /* Smooth crimson page transition */
 
-#page-transition {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 50% 50%,
-      rgba(215, 38, 61, 0.22),
-      transparent 55%),
-    #02182B;
+    #page-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      pointer-events: none;
+      background:
+        radial-gradient(
+          circle at 50% 50%,
+          rgba(215, 38, 61, 0.22),
+          transparent 55%
+        ),
+        #02182B;
+      transform: translateY(100%);
+      visibility: hidden;
+      transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1),
+        visibility 0s linear 0.55s;
+    }
 
-  transform: translateY(100%);
-  visibility: hidden;
-  transition:
-    transform 0.55s cubic-bezier(0.76, 0, 0.24, 1),
-    visibility 0s linear 0.55s;
-}
+    #page-transition::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(215, 38, 61, 0.35),
+        transparent 60%
+      );
+      transform: scale(0.65);
+      opacity: 0;
+      transition: transform 0.65s ease, opacity 0.45s ease;
+    }
 
-#page-transition::after {
-  content: "";
-  position: absolute;
-  inset: -20%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(215, 38, 61, 0.35),
-    transparent 60%
-  );
-  transform: scale(0.65);
-  opacity: 0;
-  transition:
-    transform 0.65s ease,
-    opacity 0.45s ease;
-}
+    #page-transition.active {
+      transform: translateY(0);
+      visibility: visible;
+      transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1),
+        visibility 0s;
+    }
 
-#page-transition.active {
-  transform: translateY(0);
-  visibility: visible;
-  transition:
-    transform 0.55s cubic-bezier(0.76, 0, 0.24, 1),
-    visibility 0s;
-}
+    #page-transition.active::after {
+      transform: scale(1.15);
+      opacity: 1;
+    }
 
-#page-transition.active::after {
-  transform: scale(1.15);
-  opacity: 1;
-}
+    body.page-entering {
+      animation: pageArrive 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
 
-/* New page arrives smoothly */
+    @keyframes pageArrive {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.99);
+        filter: blur(3px);
+      }
 
-body.page-entering {
-  animation: pageArrive 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
 
-@keyframes pageArrive {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.99);
-    filter: blur(3px);
-  }
+    @media (prefers-reduced-motion: reduce) {
+      #page-transition,
+      #page-transition::after {
+        transition: none !important;
+      }
 
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #page-transition,
-  #page-transition::after {
-    transition: none !important;
-  }
-
-  body.page-entering {
-    animation: none !important;
-  }
-}
-
-
+      body.page-entering {
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 
@@ -622,7 +596,7 @@ body.page-entering {
         <a href="#gallery">Gallery</a>
         <a href="characters.html">My Characters</a>
         <a href="#manga">Manga</a>
-        <a href="#about">About</a>
+        <a href="about.html">About Me</a>
         <a href="#links">Links</a>
       </div>
     </nav>
@@ -636,9 +610,7 @@ body.page-entering {
         <h1>Every line tells a <span class="red">story.</span></h1>
 
         <p>
-          Welcome to my little corner of the internet!
-          Here you'll find my artwork, original characters,
-          manga projects, and the worlds I love creating.
+          Welcome to my Portfolio! And while you're here check out my manga im currently in the process of making!.
         </p>
 
         <a class="button" href="#gallery">Explore my art ↗</a>
@@ -682,7 +654,6 @@ body.page-entering {
       </div>
 
       <div class="gallery">
-
         <a href="artwork.html" class="dictionary-card" data-category="art">
           <span class="dictionary-icon">✦</span>
           <span class="dictionary-label">A COLLECTION OF CREATIVITY</span>
@@ -714,13 +685,12 @@ body.page-entering {
             <p>Stories and illustrations</p>
           </div>
         </article>
-
       </div>
     </section>
 
     <section class="container" id="manga">
       <div class="eyebrow">Stories brought to life</div>
-      <h2>Manga & Projects</h2>
+      <h2>Manga &amp; Projects</h2>
 
       <div class="project">
         <h3 class="red">My Manga Project</h3>
@@ -752,19 +722,7 @@ body.page-entering {
       </div>
     </section>
 
-    <section class="container" id="about">
-      <div class="eyebrow">A little introduction</div>
-      <h2>About Me</h2>
-
-      <div class="project">
-        <p>
-          Hi! I'm an artist who loves drawing, designing characters,
-          and creating stories. This website is my personal gallery
-          where I can share my creative journey with you.
-        </p>
-        <p>My favorite things to create: art, characters, and manga!</p>
-      </div>
-    </section>
+    <!-- The old About Me section has been removed. -->
 
     <section class="container" id="links">
       <div class="eyebrow">Let's connect</div>
@@ -784,7 +742,7 @@ body.page-entering {
         </a>
 
         <a
-          href="https://www.tiktok.com/@justaartistxo?is_from_webapp=1&sender_device=pc"
+          href="https://www.tiktok.com/@justaartistxo?is_from_webapp=1&amp;sender_device=pc"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -817,6 +775,7 @@ body.page-entering {
   </footer>
 
   <script>
+    // Gallery category filters
     const buttons = document.querySelectorAll("[data-filter]");
     const cards = document.querySelectorAll(".gallery [data-category]");
 
@@ -835,155 +794,150 @@ body.page-entering {
       });
     });
 
+    // Automatically update the copyright year
     document.getElementById("year").textContent =
       new Date().getFullYear();
   </script>
-  
-<script>
-// ===== SCROLL FADE-IN =====
-document.addEventListener("DOMContentLoaded", () => {
-  const items = document.querySelectorAll(
-    "section, .featured-content, .featured-grid, .hero-art, .art-card, .artwork-card, .gallery-item"
-  );
 
-  // If reduced motion is preferred, show everything immediately.
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return;
-  }
+  <script>
+    // Scroll fade-in
+    document.addEventListener("DOMContentLoaded", () => {
+      const items = document.querySelectorAll(
+        "section, .featured-content, .featured-grid, .hero-art, .art-card, .artwork-card, .gallery-item"
+      );
 
-  // Older browsers without IntersectionObserver should show everything.
-  if (!("IntersectionObserver" in window)) {
-    return;
-  }
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
+      if (!("IntersectionObserver" in window)) {
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12
+      });
+
+      items.forEach(item => {
+        item.classList.add("reveal-on-scroll");
+        observer.observe(item);
+      });
+    });
+  </script>
+
+  <script>
+    // Floating crimson particles
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+
+      const layer = document.createElement("div");
+      layer.id = "crimson-particles";
+      layer.setAttribute("aria-hidden", "true");
+
+      Object.assign(layer.style, {
+        position: "fixed",
+        inset: "0",
+        overflow: "hidden",
+        pointerEvents: "none",
+        zIndex: "0"
+      });
+
+      document.body.insertBefore(layer, document.body.firstChild);
+
+      for (let i = 0; i < 24; i++) {
+        const particle = document.createElement("span");
+
+        const size = Math.random() * 4 + 2;
+        const duration = Math.random() * 12 + 10;
+        const delay = Math.random() * -20;
+
+        Object.assign(particle.style, {
+          position: "absolute",
+          left: Math.random() * 100 + "%",
+          top: Math.random() * 100 + "%",
+          width: size + "px",
+          height: size + "px",
+          borderRadius: "50%",
+          background: "#D7263D",
+          boxShadow: "0 0 10px rgba(215, 38, 61, 0.7)",
+          opacity: String(Math.random() * 0.45 + 0.15),
+          animation: `crimsonFloat ${duration}s ${delay}s linear infinite`
+        });
+
+        layer.appendChild(particle);
       }
     });
-  }, {
-    threshold: 0.12
-  });
+  </script>
 
-  items.forEach((item) => {
-    item.classList.add("reveal-on-scroll");
-    observer.observe(item);
-  });
-});
-</script>
+  <script>
+    // Smooth crimson page transitions
+    document.addEventListener("DOMContentLoaded", () => {
+      const reducedMotion =
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-<script>
-// ===== FLOATING CRIMSON PARTICLES =====
-document.addEventListener("DOMContentLoaded", () => {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return;
-  }
+      if (!reducedMotion) {
+        document.body.classList.add("page-entering");
+      }
 
-  const layer = document.createElement("div");
-  layer.id = "crimson-particles";
-  layer.setAttribute("aria-hidden", "true");
+      let overlay = document.getElementById("page-transition");
 
-  Object.assign(layer.style, {
-    position: "fixed",
-    inset: "0",
-    overflow: "hidden",
-    pointerEvents: "none",
-    zIndex: "0"
-  });
+      if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.id = "page-transition";
+        overlay.setAttribute("aria-hidden", "true");
+        document.body.appendChild(overlay);
+      }
 
-  // Keep the website content above the particles.
-  document.body.insertBefore(layer, document.body.firstChild);
+      document.addEventListener("click", event => {
+        const link = event.target.closest("a");
 
-  for (let i = 0; i < 24; i++) {
-    const particle = document.createElement("span");
+        if (!link || !link.href) return;
 
-    const size = Math.random() * 4 + 2;
-    const duration = Math.random() * 12 + 10;
-    const delay = Math.random() * -20;
+        if (
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey ||
+          link.target === "_blank" ||
+          link.hasAttribute("download")
+        ) return;
 
-    Object.assign(particle.style, {
-      position: "absolute",
-      left: Math.random() * 100 + "%",
-      top: Math.random() * 100 + "%",
-      width: size + "px",
-      height: size + "px",
-      borderRadius: "50%",
-      background: "#D7263D",
-      boxShadow: "0 0 10px rgba(215, 38, 61, 0.7)",
-      opacity: String(Math.random() * 0.45 + 0.15),
-      animation: `crimsonFloat ${duration}s ${delay}s linear infinite`
+        const destination = new URL(link.href, location.href);
+
+        if (destination.origin !== location.origin) return;
+        if (!/\.html?$/i.test(destination.pathname)) return;
+
+        // Do not animate links that only jump to a section.
+        if (
+          destination.pathname === location.pathname &&
+          destination.search === location.search &&
+          destination.hash
+        ) return;
+
+        if (reducedMotion) {
+          location.href = destination.href;
+          return;
+        }
+
+        event.preventDefault();
+        overlay.classList.add("active");
+
+        setTimeout(() => {
+          location.href = destination.href;
+        }, 550);
+      });
     });
-
-    layer.appendChild(particle);
-  }
-});
-</script>
-
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  // Animate the arrival on every page
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.body.classList.add("page-entering");
-  }
-
-  // Create the transition overlay
-  let overlay = document.getElementById("page-transition");
-
-  if (!overlay) {
-    overlay = document.createElement("div");
-    overlay.id = "page-transition";
-    overlay.setAttribute("aria-hidden", "true");
-    document.body.appendChild(overlay);
-  }
-
-  document.addEventListener("click", (event) => {
-    const link = event.target.closest("a");
-
-    if (!link || !link.href) return;
-
-    if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey ||
-      link.target === "_blank" ||
-      link.hasAttribute("download")
-    ) return;
-
-    const destination = new URL(link.href, location.href);
-
-    // Leave external links and non-HTML links alone
-    if (destination.origin !== location.origin) return;
-    if (!/\.html?$/i.test(destination.pathname)) return;
-
-    // Don't animate links that only jump to a section
-    if (
-      destination.pathname === location.pathname &&
-      destination.search === location.search &&
-      destination.hash
-    ) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      location.href = destination.href;
-      return;
-    }
-
-    event.preventDefault();
-    overlay.classList.add("active");
-
-    // Wait for the outgoing animation to finish
-    setTimeout(() => {
-      location.href = destination.href;
-    }, 550);
-  });
-});
-</script>
-
-
+  </script>
 </body>
 </html>

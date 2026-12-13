@@ -1,0 +1,1056 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kazuto | Character Profile</title>
+
+  <link rel="stylesheet" href="page-transitions.css">
+
+  <style>
+    /* ==========================================
+       KAZUTO — CYAN, SKY BLUE & PURPLE THEME
+       Original Sentai layout preserved
+       ========================================== */
+
+    :root {
+      --background: #c9efff;
+      --card: #e4f7ff;
+      --card-light: #d2f0ff;
+      --text: #172d50;
+      --muted: #496b8e;
+
+      --blue: #00bdf2;
+      --cyan: #65e7ff;
+      --purple: #9360f5;
+      --border: #83cbed;
+      --glow: rgba(0, 180, 255, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 10% 5%, #a0e8ff 0, transparent 35%),
+        radial-gradient(ellipse at 90% 35%, #c5b3ff 0, transparent 32%),
+        var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--purple);
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background: var(--blue);
+      color: white;
+    }
+
+    /* HEADER */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 7%;
+      background: rgba(20, 48, 91, 0.94);
+      border-bottom: 1px solid var(--blue);
+      backdrop-filter: blur(16px);
+    }
+
+    .logo {
+      color: white;
+      font-weight: 900;
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+    }
+
+    .logo span {
+      color: var(--cyan);
+    }
+
+    .back-link {
+      color: #d1eaff;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--cyan);
+    }
+
+    /* MAIN LAYOUT */
+
+    main {
+      max-width: 1100px;
+      width: 88%;
+      margin: auto;
+      padding: 50px 0 80px;
+    }
+
+    /* HERO */
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 0.85fr;
+      gap: 45px;
+      align-items: center;
+      margin-bottom: 65px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #087dbb;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background: var(--blue);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    h1 {
+      margin: 12px 0 0;
+      font-size: clamp(3.8rem, 10vw, 7rem);
+      line-height: 0.95;
+      letter-spacing: -4px;
+      color: #172d60;
+      text-shadow: 0 0 35px var(--glow);
+    }
+
+    .hero-subtitle {
+      margin: 17px 0;
+      color: var(--purple);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .description {
+      max-width: 540px;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    /* CHARACTER STATS */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .stat {
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #e7faff, #bceaff);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--blue);
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(40, 130, 190, 0.08);
+    }
+
+    .stat:nth-child(even) {
+      background: linear-gradient(135deg, #f0eaff, #d8caff);
+      border-left-color: var(--purple);
+    }
+
+    .stat-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      display: block;
+      margin-top: 3px;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* PORTRAIT */
+
+    .portrait-frame {
+      position: relative;
+      min-height: 420px;
+      overflow: hidden;
+      padding: 10px;
+      background: linear-gradient(
+        145deg,
+        #65e7ff,
+        #428bff,
+        #9860ff,
+        #49218e
+      );
+      border-radius: 18px;
+      box-shadow: 0 0 35px var(--glow);
+    }
+
+    .portrait-frame::before {
+      content: "✧";
+      position: absolute;
+      top: 12px;
+      right: 20px;
+      z-index: 2;
+      color: white;
+      font-size: 2rem;
+      text-shadow: 0 0 18px var(--cyan);
+    }
+
+    .portrait {
+      position: relative;
+      height: 100%;
+      min-height: 400px;
+      overflow: hidden;
+      background: #c4eaff;
+      border-radius: 12px;
+    }
+
+    .portrait img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* IMAGE PLACEHOLDERS */
+
+    .image-placeholder {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 230px;
+      padding: 25px;
+      color: #304c85;
+      text-align: center;
+      background:
+        radial-gradient(circle at center, #f0fdff, transparent 65%),
+        linear-gradient(145deg, #a5eaff, #c7b5ff);
+    }
+
+    .image-placeholder .symbol {
+      margin-bottom: 10px;
+      color: #087edb;
+      font-size: 2.5rem;
+      text-shadow: 0 0 20px #55dfff;
+    }
+
+    .image-placeholder small {
+      display: block;
+      margin-top: 5px;
+      font-size: 0.75rem;
+      overflow-wrap: anywhere;
+    }
+
+    /* SECTIONS */
+
+    .section {
+      margin-top: 55px;
+      scroll-margin-top: 100px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .section-icon {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 43px;
+      height: 43px;
+      color: white;
+      background: linear-gradient(135deg, #00bdf2, #8060e9);
+      border: 1px solid #8bdfff;
+      border-radius: 12px;
+      font-size: 1.35rem;
+      box-shadow: 0 5px 15px rgba(0, 160, 240, 0.18);
+    }
+
+    h2 {
+      margin: 0;
+      color: #172d60;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      letter-spacing: -0.5px;
+    }
+
+    .section-kicker {
+      margin: 2px 0 0;
+      color: #6475a3;
+      font-size: 0.83rem;
+    }
+
+    /* PANELS */
+
+    .panel {
+      padding: 27px;
+      background: linear-gradient(
+        135deg,
+        rgba(231, 250, 255, 0.97),
+        rgba(195, 234, 255, 0.97) 60%,
+        rgba(225, 214, 255, 0.97)
+      );
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 8px 25px rgba(52, 100, 190, 0.09);
+    }
+
+    .panel p {
+      margin-top: 0;
+      color: #405f85;
+    }
+
+    .panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* TRAITS */
+
+    .traits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 22px;
+    }
+
+    .trait {
+      padding: 7px 13px;
+      color: #51318f;
+      background: linear-gradient(135deg, #e5d9ff, #c7b3ff);
+      border: 1px solid #a98af2;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    /* ABILITIES & RELATIONSHIPS */
+
+    .abilities-grid,
+    .relationships-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .ability-card,
+    .relationship-card {
+      padding: 23px;
+      background: linear-gradient(145deg, #e8faff, #bce9ff);
+      border: 1px solid #75c9f0;
+      border-radius: 12px;
+      box-shadow: 0 7px 22px rgba(30, 115, 190, 0.10);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .ability-card:hover,
+    .relationship-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue);
+      box-shadow: 0 8px 28px rgba(0, 180, 255, 0.18);
+    }
+
+    .ability-symbol {
+      margin-bottom: 10px;
+      color: var(--blue);
+      font-size: 1.5rem;
+    }
+
+    .ability-card h3,
+    .relationship-card h3 {
+      margin: 0 0 9px;
+      color: #172d60;
+      font-size: 1.05rem;
+    }
+
+    .ability-card p,
+    .relationship-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* ZERO GRAVITY */
+
+    .ability-card.zero {
+      background: linear-gradient(
+        145deg,
+        #c9f7ff,
+        #75dfff,
+        #b6edff
+      );
+      border-color: #21cafa;
+    }
+
+    .ability-card.zero .ability-symbol,
+    .zero .ability-label {
+      color: #007bbd;
+    }
+
+    /* INCREASED GRAVITY */
+
+    .ability-card.heavy {
+      background: linear-gradient(
+        145deg,
+        #e9dcff,
+        #c1a5ff,
+        #d9ccff
+      );
+      border-color: #a47af5;
+    }
+
+    .ability-card.heavy .ability-symbol,
+    .heavy .ability-label {
+      color: #5830aa;
+    }
+
+    .ability-label {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .relationship-role {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: #087fca;
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* REFERENCE SHEET */
+
+    .reference-frame {
+      overflow: hidden;
+      padding: 12px;
+      background: linear-gradient(135deg, #a6eaff, #cbbaff);
+      border: 2px solid #78c9ed;
+      border-radius: 14px;
+      box-shadow: 0 8px 25px rgba(70, 100, 200, 0.15);
+    }
+
+    .reference-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .reference-frame .image-placeholder {
+      border-radius: 8px;
+    }
+
+    /* GALLERY */
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .art-card {
+      min-width: 0;
+      overflow: hidden;
+      background: linear-gradient(145deg, #e8faff, #d7caff);
+      border: 1px solid #83c9ef;
+      border-radius: 12px;
+      box-shadow: 0 7px 22px rgba(30, 115, 190, 0.10);
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .art-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--cyan);
+      box-shadow: 0 10px 30px var(--glow);
+    }
+
+    .art-media {
+      min-height: 220px;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: linear-gradient(135deg, #9aeaff, #bba7ff);
+    }
+
+    .art-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s;
+    }
+
+    .art-card:hover .art-media img {
+      transform: scale(1.04);
+    }
+
+    .art-caption {
+      padding: 14px 16px;
+    }
+
+    .art-caption h3 {
+      margin: 0;
+      color: #172d60;
+      font-size: 0.95rem;
+    }
+
+    .art-caption p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      padding: 27px 7%;
+      color: #d6edff;
+      text-align: center;
+      background: #193365;
+      border-top: 2px solid var(--blue);
+      font-size: 0.82rem;
+    }
+
+    .footer span {
+      color: var(--cyan);
+    }
+
+    .back-top {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--cyan);
+    }
+
+    .back-top:hover {
+      color: #c5a5ff;
+    }
+
+    /* RESPONSIVE DESIGN */
+
+    @media (max-width: 760px) {
+      .site-header {
+        padding: 15px 5%;
+      }
+
+      main {
+        width: 90%;
+        padding-top: 35px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .portrait-frame {
+        min-height: 350px;
+      }
+
+      .portrait {
+        min-height: 330px;
+      }
+
+      .abilities-grid,
+      .relationships-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .art-media {
+        min-height: 180px;
+      }
+
+      .panel {
+        padding: 21px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .art-media {
+        aspect-ratio: 4 / 4;
+      }
+
+      .stats {
+        gap: 9px;
+      }
+
+      .stat {
+        padding: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <header class="site-header">
+    <a class="logo" href="index.html">MY ART <span>PORTFOLIO</span></a>
+    <a class="back-link" href="characters.html">← Character Directory</a>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Character Database · 007</span>
+
+        <h1 id="character-name">Kazuto</h1>
+
+        <p class="hero-subtitle" id="character-role"></p>
+
+        <p class="description" id="character-description"></p>
+
+        <div class="stats" id="character-stats"></div>
+      </div>
+
+      <div class="portrait-frame">
+        <div class="portrait" id="character-portrait"></div>
+      </div>
+    </section>
+
+    <section class="section" id="personality">
+      <div class="section-heading">
+        <div class="section-icon">◈</div>
+        <div>
+          <h2>Personality &amp; Traits</h2>
+          <p class="section-kicker">The person behind the power</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p id="character-personality"></p>
+        <div class="traits" id="character-traits"></div>
+      </div>
+    </section>
+
+    <section class="section" id="abilities">
+      <div class="section-heading">
+        <div class="section-icon">✧</div>
+        <div>
+          <h2>Powers &amp; Abilities</h2>
+          <p class="section-kicker">Two sides of gravity</p>
+        </div>
+      </div>
+
+      <div class="abilities-grid" id="character-abilities"></div>
+    </section>
+
+    <section class="section" id="backstory">
+      <div class="section-heading">
+        <div class="section-icon">⌁</div>
+        <div>
+          <h2>Backstory &amp; Lore</h2>
+          <p class="section-kicker">The events that shape a character</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p id="character-backstory"></p>
+      </div>
+    </section>
+
+    <section class="section" id="relationships">
+      <div class="section-heading">
+        <div class="section-icon">◇</div>
+        <div>
+          <h2>Relationships</h2>
+          <p class="section-kicker">Allies, rivals, and important connections</p>
+        </div>
+      </div>
+
+      <div class="relationships-grid" id="character-relationships"></div>
+    </section>
+
+    <section class="section" id="reference">
+      <div class="section-heading">
+        <div class="section-icon">▧</div>
+        <div>
+          <h2>Character Reference Sheet</h2>
+          <p class="section-kicker">Design details and visual references</p>
+        </div>
+      </div>
+
+      <div class="reference-frame" id="character-reference"></div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-heading">
+        <div class="section-icon">✧</div>
+        <div>
+          <h2>Artwork Gallery</h2>
+          <p class="section-kicker">Artwork and moments featuring Kazuto</p>
+        </div>
+      </div>
+
+      <div class="gallery" id="character-gallery"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Character archive · <span>Kazuto</span> · Created by JustAArtist</p>
+    <a class="back-top" href="#top">↑ Back to top</a>
+  </footer>
+
+  <script>
+    /*
+      KAZUTO'S CHARACTER DATA
+
+      Edit the information here as you develop his profile.
+      Image paths must match the filenames in your images folder.
+    */
+
+    const character = {
+      name: "Kazuto",
+      role: "Character Profile",
+      universe: "Your Manga Universe",
+      age: "17",
+      birthday: "May 3rd",
+      height: "5'11",
+      pronouns: "He/Him",
+      affiliation: "Not added yet",
+
+      portrait: "",
+      reference: "images/KazutoRef.png",
+
+      description: "Not added yet.",
+
+      personality: "Not added yet.",
+
+      traits: [
+        "Comedic relief",
+        "Gravity User"
+      ],
+
+      abilities: [
+        {
+          name: "Zero Gravity",
+          type: "zero",
+          symbol: "✧",
+          label: "Light Gravity",
+          description:
+            "Kazuto can manipulate gravity to create a zero-gravity effect. This ability is represented by light cyan energy."
+        },
+        {
+          name: "Increased Gravity",
+          type: "heavy",
+          symbol: "◈",
+          label: "Heavy Gravity",
+          description:
+            "Kazuto can increase gravitational force. This ability is represented by deep purple energy and darker visual effects."
+        }
+      ],
+
+      backstory: "Not added yet.",
+
+      relationships: [
+        {
+          name: "Friends & Teammates",
+          role: "Allies",
+          description: "Character relationships to be added."
+        },
+        {
+          name: "Rivals & Enemies",
+          role: "Opposition",
+          description: "Character relationships to be added."
+        }
+      ],
+
+      artwork: [
+        {
+          title: "Kazuto Reference",
+          subtitle: "Character reference artwork",
+          image: "images/KazutoRef.png"
+        },
+        {
+          title: "More Kazuto Art",
+          subtitle: "Add your next artwork here",
+          image: ""
+        },
+        {
+          title: "More Artwork",
+          subtitle: "Add your next artwork here",
+          image: ""
+        }
+      ]
+    };
+
+    function makePlaceholder(message, filename = "") {
+      const placeholder = document.createElement("div");
+      placeholder.className = "image-placeholder";
+
+      const symbol = document.createElement("div");
+      symbol.className = "symbol";
+      symbol.textContent = "✧";
+
+      const text = document.createElement("div");
+      text.textContent = message;
+
+      placeholder.append(symbol, text);
+
+      if (filename) {
+        const small = document.createElement("small");
+        small.textContent = filename;
+        placeholder.appendChild(small);
+      }
+
+      return placeholder;
+    }
+
+    function showImage(container, src, alt, options = {}) {
+      container.replaceChildren();
+
+      if (!src) {
+        container.appendChild(
+          makePlaceholder(
+            options.message || "Artwork coming soon",
+            options.filename || ""
+          )
+        );
+        return;
+      }
+
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = alt;
+      img.loading = "lazy";
+
+      img.addEventListener("error", () => {
+        container.replaceChildren(
+          makePlaceholder("Image not found", src)
+        );
+      }, { once: true });
+
+      container.appendChild(img);
+    }
+
+    function renderCharacter() {
+      document.title = `${character.name} | Character Profile`;
+
+      document.getElementById("character-name").textContent =
+        character.name;
+
+      document.getElementById("character-role").textContent =
+        character.role;
+
+      document.getElementById("character-description").textContent =
+        character.description;
+
+      const stats = [
+        ["Age", character.age],
+        ["Birthday", character.birthday],
+        ["Height", character.height],
+        ["Pronouns", character.pronouns],
+        ["Universe", character.universe],
+        ["Affiliation", character.affiliation]
+      ];
+
+      const statsContainer =
+        document.getElementById("character-stats");
+
+      statsContainer.replaceChildren();
+
+      stats.forEach(([label, value]) => {
+        const stat = document.createElement("div");
+        stat.className = "stat";
+
+        const statLabel = document.createElement("span");
+        statLabel.className = "stat-label";
+        statLabel.textContent = label;
+
+        const statValue = document.createElement("span");
+        statValue.className = "stat-value";
+        statValue.textContent = value;
+
+        stat.append(statLabel, statValue);
+        statsContainer.appendChild(stat);
+      });
+
+      showImage(
+        document.getElementById("character-portrait"),
+        character.portrait,
+        `${character.name} portrait`,
+        { message: "Add Kazuto's portrait" }
+      );
+
+      document.getElementById("character-personality").textContent =
+        character.personality;
+
+      const traits = document.getElementById("character-traits");
+      traits.replaceChildren();
+
+      character.traits.forEach(trait => {
+        const chip = document.createElement("span");
+        chip.className = "trait";
+        chip.textContent = trait;
+        traits.appendChild(chip);
+      });
+
+      const abilities =
+        document.getElementById("character-abilities");
+
+      abilities.replaceChildren();
+
+      character.abilities.forEach(ability => {
+        const card = document.createElement("article");
+        card.className = `ability-card ${ability.type}`;
+
+        const label = document.createElement("span");
+        label.className = "ability-label";
+        label.textContent = ability.label;
+
+        const symbol = document.createElement("div");
+        symbol.className = "ability-symbol";
+        symbol.textContent = ability.symbol;
+
+        const title = document.createElement("h3");
+        title.textContent = ability.name;
+
+        const description = document.createElement("p");
+        description.textContent = ability.description;
+
+        card.append(label, symbol, title, description);
+        abilities.appendChild(card);
+      });
+
+      document.getElementById("character-backstory").textContent =
+        character.backstory;
+
+      const relationships =
+        document.getElementById("character-relationships");
+
+      relationships.replaceChildren();
+
+      character.relationships.forEach(person => {
+        const card = document.createElement("article");
+        card.className = "relationship-card";
+
+        const role = document.createElement("span");
+        role.className = "relationship-role";
+        role.textContent = person.role;
+
+        const title = document.createElement("h3");
+        title.textContent = person.name;
+
+        const description = document.createElement("p");
+        description.textContent = person.description;
+
+        card.append(role, title, description);
+        relationships.appendChild(card);
+      });
+
+      showImage(
+        document.getElementById("character-reference"),
+        character.reference,
+        `${character.name} character reference sheet`,
+        {
+          message: "Add Kazuto's reference sheet",
+          filename: character.reference
+        }
+      );
+
+      const gallery =
+        document.getElementById("character-gallery");
+
+      gallery.replaceChildren();
+
+      character.artwork.forEach(art => {
+        const card = document.createElement("article");
+        card.className = "art-card";
+
+        const media = document.createElement("div");
+        media.className = "art-media";
+
+        showImage(media, art.image, art.title, {
+          message: "Artwork coming soon",
+          filename: art.image
+        });
+
+        const caption = document.createElement("div");
+        caption.className = "art-caption";
+
+        const title = document.createElement("h3");
+        title.textContent = art.title;
+
+        const subtitle = document.createElement("p");
+        subtitle.textContent = art.subtitle || "Kazuto artwork";
+
+        caption.append(title, subtitle);
+        card.append(media, caption);
+        gallery.appendChild(card);
+      });
+    }
+
+    renderCharacter();
+  </script>
+
+  <script src="page-transitions.js" defer></script>
+</body>
+</html>

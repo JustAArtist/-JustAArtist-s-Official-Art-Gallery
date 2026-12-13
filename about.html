@@ -1,0 +1,688 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>About Me | JustAArtist</title>
+  <meta name="description" content="Get to know JustAArtist, explore my creative journey, interests, and artwork.">
+
+  <link rel="stylesheet" href="page-transitions.css">
+
+  <style>
+    :root {
+      --background: #02182B;
+      --card: #08263B;
+      --text: #F5F7FA;
+      --muted: #B7CEDA;
+      --red: #D7263D;
+      --border: #448FA3;
+      --accent: #68C5DB;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 50% 0%, #39212a 0%, transparent 55%),
+        var(--background);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 5px;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(2, 24, 43, 0.94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    nav {
+      min-height: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    .red {
+      color: var(--red);
+    }
+
+    .back {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .back:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 95px 0 70px;
+      text-align: center;
+    }
+
+    .ornament {
+      color: var(--red);
+      font-size: 23px;
+      letter-spacing: 8px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      font-weight: bold;
+      margin-top: 18px;
+    }
+
+    h1, h2 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(46px, 8vw, 82px);
+      margin: 18px 0;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: auto;
+      color: var(--muted);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 35px 0;
+      color: var(--red);
+      letter-spacing: 3px;
+      font-size: 11px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    section.content-section {
+      padding: 30px 0 55px;
+    }
+
+    .section-label {
+      color: var(--red);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: clamp(29px, 5vw, 42px);
+      margin: 8px 0 18px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .about-card {
+      background: linear-gradient(145deg, #08263B, #061E31);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: clamp(22px, 5vw, 40px);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 25px;
+      align-items: stretch;
+    }
+
+    .artist-placeholder {
+      min-height: 250px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #061522;
+      overflow: hidden;
+    }
+
+    .artist-placeholder img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .section-heading {
+      margin-bottom: 12px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      margin-top: 0;
+    }
+
+    .interest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .interest-card {
+      padding: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: transform 200ms ease, border-color 200ms ease;
+    }
+
+    .interest-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--red);
+    }
+
+    .interest-icon {
+      font-size: 27px;
+    }
+
+    .interest-card h3 {
+      font-size: 17px;
+      font-weight: normal;
+      margin: 8px 0;
+    }
+
+    .interest-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .quote {
+      text-align: center;
+      padding: 35px 22px;
+      border-left: 3px solid var(--red);
+      background: rgba(8, 38, 59, 0.65);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .quote p {
+      font-family: Georgia, serif;
+      font-size: clamp(21px, 4vw, 30px);
+      margin: 0;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 11px 19px;
+      border: 1px solid var(--red);
+      border-radius: 6px;
+      text-align: center;
+      transition: background 200ms ease, color 200ms ease,
+                  border-color 200ms ease, transform 200ms ease;
+    }
+
+    .button:hover {
+      background: var(--red);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .primary-button {
+      background: var(--red);
+    }
+
+    .primary-button:hover {
+      background: #A9152A;
+      border-color: #A9152A;
+    }
+
+    .closing {
+      text-align: center;
+      padding: 20px 0 80px;
+    }
+
+    .closing p {
+      margin-bottom: 24px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 25px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 12px;
+    }
+
+    .footer-socials a {
+      color: var(--muted);
+      transition: color 200ms ease;
+    }
+
+    .footer-socials a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 700px) {
+      .intro-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .artist-placeholder {
+        min-height: 300px;
+      }
+
+      .artist-placeholder img {
+        min-height: 300px;
+        max-height: 500px;
+      }
+
+      .interest-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero {
+        padding-top: 65px;
+      }
+
+      nav {
+        padding: 12px 0;
+      }
+
+      .social-links {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .interest-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .social-links .button {
+        flex: 1 1 130px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav class="container">
+      <a class="logo" href="index.html">
+        JUSTAARTIST<span class="red">.</span>
+      </a>
+
+      <a class="back" href="index.html">
+        ← Back to Home
+      </a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- INTRODUCTION -->
+    <section class="hero container">
+      <div class="ornament">✦ ── ✧ ── ✦</div>
+
+      <div class="eyebrow">Behind the Canvas</div>
+
+      <h1>About <span class="red">Me.</span></h1>
+
+      <p>
+        Welcome to my portfolio! While you're here,
+        check out the manga I'm currently working on
+        and explore the worlds I'm bringing to life.
+      </p>
+
+      <div class="divider">✦ GET TO KNOW ME ✦</div>
+    </section>
+
+    <!-- ABOUT THE ARTIST -->
+    <section class="content-section container">
+      <div class="intro-grid">
+
+        <div class="about-card">
+          <div class="section-label">01 · The Artist</div>
+
+          <h2>
+            Hey, I'm <span class="red">JustAArtist!</span>
+          </h2>
+
+          <p class="muted">
+            I'm JustAArtist, and I've been drawing ever since
+            I was little. I've always loved stories and creating
+            my own characters, and some of them, like Sentai,
+            Noi, Sakina, and Kazuto, have been with me since
+            I was little. Creating characters and giving them
+            their own little stories is something I've always
+            enjoyed, and over the years, it's become a big
+            part of my life.
+          </p>
+
+          <p class="muted">
+            I mostly draw people, and I'd describe my art style
+            as semi-realism. I enjoy digital art, traditional
+            art, painting, fanart, and more. One of my biggest
+            dreams is to publish a best-selling manga. I want
+            to make stories and art that people can relate to
+            and see themselves in, whether it's through a
+            character, a situation, or the story itself.
+          </p>
+
+          <p class="muted">
+            I'm still growing as an artist, and this website
+            is a place where I can share what I create and
+            the ideas I've been bringing to life.
+          </p>
+        </div>
+
+        <div class="artist-placeholder">
+          <img
+            src="images/me.PNG"
+            alt="JustAArtist's profile artwork"
+          >
+        </div>
+
+      </div>
+    </section>
+
+    <!-- INTERESTS -->
+    <section class="content-section container">
+      <div class="section-label">02 · Beyond the Canvas</div>
+
+      <h2 class="section-heading">
+        My <span class="red">Interests.</span>
+      </h2>
+
+      <p class="section-description">
+        Here's a little more about the things I love!
+      </p>
+
+      <div class="interest-grid">
+
+        <div class="interest-card">
+          <span class="interest-icon">🎨</span>
+          <h3>Digital Art</h3>
+          <p>Drawing my characters and bringing my ideas to life digitally.</p>
+        </div>
+
+        <div class="interest-card">
+          <span class="interest-icon">✏️</span>
+          <h3>Traditional Art</h3>
+          <p>Sketching, drawing on paper, and enjoying the feeling of creating by hand.</p>
+        </div>
+
+        <div class="interest-card">
+          <span class="interest-icon">🖌️</span>
+          <h3>Painting</h3>
+          <p>Experimenting with colors, shading, and different ways to express myself through my characters and fanart.</p>
+        </div>
+
+        <div class="interest-card">
+          <span class="interest-icon">📝</span>
+          <h3>Writing</h3>
+          <p>Developing stories, creating memorable characters, and building worlds of my own.</p>
+        </div>
+
+        <div class="interest-card">
+          <span class="interest-icon">🎧</span>
+          <h3>Music</h3>
+          <p>
+            My taste includes 2000s–2010s American music,
+            BTS, CORTIS, French pop, Linkin Park,
+            Megan Thee Stallion, The Weeknd, Eminem,
+            Jason Derulo, MJ, and 50 Cent.
+          </p>
+        </div>
+
+        <div class="interest-card">
+          <span class="interest-icon">📚</span>
+          <h3>Manga</h3>
+          <p>
+            Naruto is my favorite of all time! It has inspired
+            me so much and changed how I read stories and see
+            characters. I want to create my own manga and
+            make people feel the same way I feel reading Naruto.
+            P.S. I'll always love Hinata!
+          </p>
+        </div>
+
+        <div class="interest-card">
+          <span class="interest-icon">📖</span>
+          <h3>Reading</h3>
+          <p>I love reading and getting lost in another world.</p>
+        </div>
+
+        <div class="interest-card">
+          <span class="interest-icon">🎮</span>
+          <h3>Video Games</h3>
+          <p>
+            Stardew Valley, Minecraft, The Sims 4, Roblox,
+            Sea of Thieves, Overwatch 2, Breath of the Wild,
+            Tears of the Kingdom, and Fortnite.
+          </p>
+        </div>
+
+        <div class="interest-card">
+          <span class="interest-icon">🐾</span>
+          <h3>My Dog, Mochi</h3>
+          <p>My adorable Corgi who holds a special place in my heart.</p>
+        </div>
+
+        <div class="interest-card">
+          <span class="interest-icon">💌</span>
+          <h3>Building Community</h3>
+          <p>
+            Bringing artists together, sharing creativity,
+            and making welcoming spaces for everyone through
+            my Discord server and social media.
+          </p>
+        </div>
+
+        <div class="interest-card">
+          <span class="interest-icon">🧁</span>
+          <h3>Baking</h3>
+          <p>Making sweet treats, trying recipes, and enjoying the creative side of baking.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CREATIVE PHILOSOPHY -->
+    <section class="content-section container">
+      <div class="quote">
+        <p>“I want to create stories people can see themselves in.”</p>
+
+        <div class="section-label" style="margin-top: 14px;">
+          My Creative Philosophy
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL LINKS -->
+    <section class="content-section container" id="socials">
+      <div class="about-card">
+        <div class="section-label">03 · Find Me Online</div>
+
+        <h2>
+          Let's Connect<span class="red">.</span>
+        </h2>
+
+        <p class="muted">
+          Want to see more of my work or follow my creative journey?
+          Come hang out with me and check out my art, videos,
+          streams, and creative community!
+        </p>
+
+        <div class="social-links">
+
+          <a
+            class="button"
+            href="https://www.tiktok.com/@justaartistxo"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow JustAArtist on TikTok"
+          >♪ TikTok ↗</a>
+
+          <a
+            class="button"
+            href="https://www.instagram.com/justaarrist/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow JustAArtist on Instagram"
+          >♡ Instagram ↗</a>
+
+          <a
+            class="button"
+            href="https://www.youtube.com/@JustAArtist_XO"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit JustAArtist on YouTube"
+          >▶ YouTube ↗</a>
+
+          <a
+            class="button"
+            href="https://www.twitch.tv/justaartist_xo"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Watch JustAArtist on Twitch"
+          >♢ Twitch ↗</a>
+
+          <a
+            class="button"
+            href="https://discord.gg/g9ZjW5H9Xz"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Join the JustAArtist Discord community"
+          >✦ Art Community ↗</a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ART GALLERY -->
+    <section class="closing container">
+      <div class="ornament">✦</div>
+
+      <h2>
+        Explore My <span class="red">Work.</span>
+      </h2>
+
+      <p class="muted">
+        Ready to see what I've been creating?
+      </p>
+
+      <a class="button primary-button" href="artwork.html">
+        Enter the Art Gallery →
+      </a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+
+      <div class="footer-socials">
+        <a href="https://www.tiktok.com/@justaartistxo"
+           target="_blank" rel="noopener noreferrer">TikTok</a>
+
+        <a href="https://www.instagram.com/justaarrist/"
+           target="_blank" rel="noopener noreferrer">Instagram</a>
+
+        <a href="https://www.youtube.com/@JustAArtist_XO"
+           target="_blank" rel="noopener noreferrer">YouTube</a>
+
+        <a href="https://www.twitch.tv/justaartist_xo"
+           target="_blank" rel="noopener noreferrer">Twitch</a>
+
+        <a href="https://discord.gg/g9ZjW5H9Xz"
+           target="_blank" rel="noopener noreferrer">Discord</a>
+      </div>
+
+      <div>
+        © <span id="year"></span> JustAArtist · Made with creativity. ❤️
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>

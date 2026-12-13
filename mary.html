@@ -3,309 +3,967 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Mary | JustAArtist's Art Portfolio</title>
+  <title>Mary | Character Profile</title>
+
+  <link rel="stylesheet" href="page-transitions.css">
 
   <style>
     :root {
-      --background: #02182B;
-      --card: #08263B;
-      --text: #F5F7FA;
-      --muted: #B7CEDA;
-      --red: #D7263D;
-      --border: #448FA3;
-      --accent: #68C5DB;
+      --background: #fff0f6;
+      --card: #ffffff;
+      --card-light: #ffe2ef;
+      --text: #713b55;
+      --muted: #b47d98;
+      --pink: #ff75b5;
+      --rose: #ff9bc9;
+      --purple: #d8a4ff;
+      --border: #ffc5de;
+      --glow: rgba(255, 117, 181, 0.25);
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
     body {
       margin: 0;
       background:
-        radial-gradient(ellipse at 50% 0%, #12384D 0%, transparent 55%),
+        radial-gradient(ellipse at 10% 5%, #ffe0ed 0, transparent 35%),
+        radial-gradient(ellipse at 90% 35%, #ffe8f2 0, transparent 32%),
         var(--background);
       color: var(--text);
-      font-family: Arial, sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       line-height: 1.7;
     }
 
     a {
-      color: inherit;
+      color: var(--pink);
       text-decoration: none;
     }
 
-    header {
+    a:hover {
+      color: var(--rose);
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background: var(--pink);
+      color: white;
+    }
+
+    .site-header {
       position: sticky;
       top: 0;
-      z-index: 5;
-      padding: 18px 5%;
+      z-index: 10;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      background: rgba(2, 24, 43, 0.96);
+      gap: 20px;
+      padding: 18px 7%;
+      background: rgba(255, 248, 251, 0.9);
       border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px);
     }
 
     .logo {
-      font-weight: bold;
+      color: var(--text);
+      font-weight: 900;
+      letter-spacing: 2px;
+      font-size: 0.9rem;
     }
 
-    .logo span,
-    .red {
-      color: var(--red);
+    .logo span {
+      color: var(--pink);
     }
 
-    .back {
+    .back-link {
       color: var(--muted);
-      font-size: 14px;
+      font-size: 0.9rem;
+      transition: color 0.2s;
     }
 
-    .back:hover {
-      color: var(--accent);
+    .back-link:hover {
+      color: var(--pink);
     }
 
     main {
-      width: 90%;
-      max-width: 1050px;
+      max-width: 1100px;
+      width: 88%;
       margin: auto;
-      padding: 55px 0 75px;
+      padding: 50px 0 80px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 0.85fr;
+      gap: 45px;
+      align-items: center;
+      margin-bottom: 65px;
     }
 
     .eyebrow {
-      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--pink);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      letter-spacing: 4px;
-      font-size: 11px;
-      font-weight: bold;
     }
 
-    h1, h2 {
-      font-family: Georgia, serif;
-      font-weight: normal;
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background: var(--pink);
+      box-shadow: 0 0 10px var(--rose);
     }
 
     h1 {
-      font-size: clamp(48px, 8vw, 82px);
-      line-height: 1.05;
-      margin: 10px 0;
+      margin: 12px 0 0;
+      font-size: clamp(3.8rem, 10vw, 7rem);
+      line-height: 0.95;
+      letter-spacing: -4px;
+      color: var(--pink);
+      text-shadow: 0 0 35px var(--glow);
     }
 
-    .subtitle {
-      color: var(--muted);
-      margin-top: 0;
-    }
-
-    .profile-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: 38px;
-      align-items: start;
-      margin-top: 35px;
-    }
-
-    .portrait-frame {
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: linear-gradient(145deg, #12384D, #58111A);
-    }
-
-    .portrait-frame img {
-      display: block;
-      width: 100%;
-      max-height: 650px;
-      object-fit: contain;
-      border-radius: 6px;
-      background: var(--card);
-    }
-
-    .portrait-caption {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      margin: 12px 0 2px;
-    }
-
-    .profile-section {
-      padding: 23px;
-      margin-bottom: 20px;
-      background: rgba(8, 38, 59, 0.8);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-
-    .profile-section h2 {
-      margin: 0 0 10px;
-      font-size: 26px;
-    }
-
-    .profile-section p {
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .detail-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 15px;
-    }
-
-    .detail {
-      padding: 12px;
-      border-radius: 7px;
-      background: #02182B;
-    }
-
-    .detail strong {
-      display: block;
-      color: var(--accent);
-      font-size: 11px;
-      letter-spacing: 1px;
+    .hero-subtitle {
+      margin: 17px 0;
+      color: var(--rose);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 3px;
       text-transform: uppercase;
     }
 
-    .detail span {
+    .description {
+      max-width: 540px;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 1.04rem;
     }
 
-    .placeholder-note {
-      color: var(--muted);
-      font-size: 12px;
-      text-align: center;
-      margin-top: 12px;
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 28px;
     }
 
-    footer {
-      border-top: 1px solid var(--border);
-      text-align: center;
+    .stat {
+      padding: 14px 16px;
+      background: linear-gradient(135deg, var(--card-light), var(--card));
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--pink);
+      border-radius: 8px;
+    }
+
+    .stat-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      display: block;
+      margin-top: 3px;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .portrait-frame {
+      position: relative;
+      min-height: 420px;
+      overflow: hidden;
+      padding: 10px;
+      background: linear-gradient(145deg, #ffc5de, #ff75b5, #d8a4ff);
+      border-radius: 18px;
+      box-shadow: 0 0 35px var(--glow);
+    }
+
+    .portrait-frame::before {
+      content: "♡";
+      position: absolute;
+      top: 12px;
+      right: 20px;
+      z-index: 2;
+      color: white;
+      font-size: 2.4rem;
+      text-shadow: 0 0 18px var(--pink);
+    }
+
+    .portrait {
+      position: relative;
+      height: 100%;
+      min-height: 400px;
+      overflow: hidden;
+      background: var(--card-light);
+      border-radius: 12px;
+    }
+
+    .portrait img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .image-placeholder {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 230px;
       padding: 25px;
       color: var(--muted);
-      font-size: 12px;
+      text-align: center;
+      background:
+        radial-gradient(circle at center, #ffe0ed, transparent 65%),
+        var(--card-light);
     }
 
-    @media (max-width: 700px) {
-      .profile-layout {
-        grid-template-columns: 1fr;
-      }
+    .image-placeholder .bolt {
+      margin-bottom: 10px;
+      color: var(--pink);
+      font-size: 2.5rem;
+      text-shadow: 0 0 20px var(--rose);
+    }
 
-      .portrait-frame {
-        max-width: 500px;
-        margin: auto;
-        width: 100%;
+    .image-placeholder small {
+      display: block;
+      margin-top: 5px;
+      font-size: 0.75rem;
+      overflow-wrap: anywhere;
+    }
+
+    .section {
+      margin-top: 55px;
+      scroll-margin-top: 100px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .section-icon {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 43px;
+      height: 43px;
+      color: var(--pink);
+      background: #ffe3ef;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1.35rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      letter-spacing: -0.5px;
+      color: var(--text);
+    }
+
+    .section-kicker {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    .panel {
+      padding: 27px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 239, 246, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 5px 20px rgba(255, 117, 181, 0.07);
+    }
+
+    .panel p {
+      margin-top: 0;
+      color: var(--muted);
+    }
+
+    .panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .traits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 22px;
+    }
+
+    .trait {
+      padding: 7px 13px;
+      color: #c34f89;
+      background: rgba(255, 117, 181, 0.1);
+      border: 1px solid #ffc1dc;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .abilities-grid,
+    .relationships-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .ability-card,
+    .relationship-card {
+      padding: 23px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .ability-card:hover,
+    .relationship-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--pink);
+      box-shadow: 0 8px 28px rgba(255, 117, 181, 0.13);
+    }
+
+    .ability-symbol {
+      margin-bottom: 10px;
+      color: var(--pink);
+      font-size: 1.5rem;
+    }
+
+    .ability-card h3,
+    .relationship-card h3 {
+      margin: 0 0 9px;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .ability-card p,
+    .relationship-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .relationship-role {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--pink);
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .reference-frame {
+      overflow: hidden;
+      padding: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .reference-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .reference-frame .image-placeholder {
+      border-radius: 8px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .art-card {
+      min-width: 0;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .art-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--pink);
+      box-shadow: 0 10px 30px var(--glow);
+    }
+
+    .art-media {
+      min-height: 220px;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #ffeaf3;
+    }
+
+    .art-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s;
+    }
+
+    .art-card:hover .art-media img {
+      transform: scale(1.04);
+    }
+
+    .art-caption {
+      padding: 14px 16px;
+    }
+
+    .art-caption h3 {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .art-caption p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .footer {
+      padding: 27px 7%;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .footer span {
+      color: var(--pink);
+    }
+
+    .back-top {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--pink);
+    }
+
+    @media (max-width: 760px) {
+      .site-header {
+        padding: 15px 5%;
       }
 
       main {
+        width: 90%;
         padding-top: 35px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .portrait-frame {
+        min-height: 350px;
+      }
+
+      .portrait {
+        min-height: 330px;
+      }
+
+      .abilities-grid,
+      .relationships-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .art-media {
+        min-height: 180px;
+      }
+
+      .panel {
+        padding: 21px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .art-media {
+        aspect-ratio: 4 / 4;
+      }
+
+      .stats {
+        gap: 9px;
+      }
+
+      .stat {
+        padding: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
-  <link rel="stylesheet" href="page-transitions.css">
-<script src="page-transitions.js" defer></script>
 </head>
 
-<body>
-  <header>
-    <a class="logo" href="index.html">
-      JustAArtist's <span>Art Portfolio.</span>
-    </a>
-    <a class="back" href="characters.html#book-1">
-      ← Back to Book 1
-    </a>
+<body id="top">
+
+  <header class="site-header">
+    <a class="logo" href="index.html">MY ART <span>PORTFOLIO</span></a>
+    <a class="back-link" href="characters.html">← Character Directory</a>
   </header>
 
   <main>
-    <p class="eyebrow">Character Profile · Book 1</p>
-    <h1>Mary<span class="red">.</span></h1>
-    <p class="subtitle">
-      An original character in the world of my manga.
-    </p>
 
-    <div class="profile-layout">
+    <!-- CHARACTER INTRODUCTION -->
+    <section class="hero">
       <div>
-        <div class="portrait-frame">
-          <img src="images/Marypro.PNG" alt="Mary's character portrait">
-          <p class="portrait-caption">
-            Character reference
-          </p>
+        <span class="eyebrow">Character Database · 003</span>
+
+        <h1 id="character-name">Mary</h1>
+
+        <p class="hero-subtitle" id="character-role">Original Character</p>
+
+        <p class="description" id="character-description"></p>
+
+        <div class="stats" id="character-stats"></div>
+      </div>
+
+      <div class="portrait-frame">
+        <div class="portrait" id="character-portrait"></div>
+      </div>
+    </section>
+
+    <!-- PERSONALITY -->
+    <section class="section" id="personality">
+      <div class="section-heading">
+        <div class="section-icon">♡</div>
+        <div>
+          <h2>Personality &amp; Traits</h2>
+          <p class="section-kicker">The person behind the power</p>
         </div>
       </div>
 
-      <div>
-        <section class="profile-section">
-          <h2>About Mary</h2>
-          <p>
-            Mary's character profile is still being developed.
-            More details about her personality, background, and
-            role in the story will be added here.
-          </p>
-        </section>
-
-        <section class="profile-section">
-          <h2>Character Details</h2>
-
-          <div class="detail-list">
-            <div class="detail">
-              <strong>First Appears</strong>
-              <span>Book 1</span>
-            </div>
-
-            <div class="detail">
-              <strong>Character Type</strong>
-              <span>Original character</span>
-            </div>
-
-            <div class="detail">
-              <strong>Abilities</strong>
-              <span>To be added</span>
-            </div>
-
-            <div class="detail">
-              <strong>Affiliation</strong>
-              <span>To be added</span>
-            </div>
-          </div>
-        </section>
-
-        
-<section class="profile-section">
-  <h2>Reference Sheet</h2>
-  <p>
-    Mary's character reference sheet, showing her design and details.
-  </p>
-
-  <img
-    src="images/MaryRefsheet.webp"
-    alt="Mary's full character reference sheet"
-    style="display:block; width:100%; height:auto; margin-top:18px; border:1px solid var(--border); border-radius:8px;"
-  >
-</section>
-
-<section class="profile-section">
-  <h2>Artwork & Gallery</h2>
-  <p>
-    More drawings, expressions, outfits, and character references
-    for Mary will be added as the collection grows.
-  </p>
-</section>
-
+      <div class="panel">
+        <p id="character-personality"></p>
+        <div class="traits" id="character-traits"></div>
       </div>
-    </div>
+    </section>
+
+    <!-- POWERS -->
+    <section class="section" id="abilities">
+      <div class="section-heading">
+        <div class="section-icon">✧</div>
+        <div>
+          <h2>Powers &amp; Abilities</h2>
+          <p class="section-kicker">Mary's abilities and potential</p>
+        </div>
+      </div>
+
+      <div class="abilities-grid" id="character-abilities"></div>
+    </section>
+
+    <!-- BACKSTORY -->
+    <section class="section" id="backstory">
+      <div class="section-heading">
+        <div class="section-icon">❀</div>
+        <div>
+          <h2>Backstory &amp; Lore</h2>
+          <p class="section-kicker">The events that shape a character</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p id="character-backstory"></p>
+      </div>
+    </section>
+
+    <!-- RELATIONSHIPS -->
+    <section class="section" id="relationships">
+      <div class="section-heading">
+        <div class="section-icon">♡</div>
+        <div>
+          <h2>Relationships</h2>
+          <p class="section-kicker">Allies, rivals, and important connections</p>
+        </div>
+      </div>
+
+      <div class="relationships-grid" id="character-relationships"></div>
+    </section>
+
+    <!-- REFERENCE SHEET -->
+    <section class="section" id="reference">
+      <div class="section-heading">
+        <div class="section-icon">▧</div>
+        <div>
+          <h2>Character Reference Sheet</h2>
+          <p class="section-kicker">Design details and visual references</p>
+        </div>
+      </div>
+
+      <div class="reference-frame" id="character-reference"></div>
+    </section>
+
+    <!-- ART GALLERY -->
+    <section class="section" id="gallery">
+      <div class="section-heading">
+        <div class="section-icon">✿</div>
+        <div>
+          <h2>Artwork Gallery</h2>
+          <p class="section-kicker">Art, memories, and moments featuring Mary</p>
+        </div>
+      </div>
+
+      <div class="gallery" id="character-gallery"></div>
+    </section>
+
   </main>
 
-  <footer>
-    © <span id="year"></span> JustAArtist's Art Portfolio · Made with creativity.
+  <footer class="footer">
+    <p>Character archive · <span>Mary</span> · Created by JustAArtist</p>
+    <a class="back-top" href="#top">↑ Back to top</a>
   </footer>
 
   <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+    /*
+      MARY'S CHARACTER DATA
+
+      Edit the information below whenever you want.
+      Images should be inside your images folder.
+    */
+
+    const character = {
+      name: "Mary",
+      role: "Original Character",
+      universe: "Your Manga Universe",
+      age: "16",
+      birthday: "Feburary 28",
+      height: "5'4in 162.6cm ",
+      pronouns: "She/Her",
+      affiliation: "Not added yet",
+
+      portrait: "images/Marypro.PNG",
+      reference: "images/MaryRefsheet.webp",
+
+      description:
+        "N/A",
+
+      personality:
+        "N/A",
+
+      traits: [
+        "Cute",
+        "Girly",
+        "Shield User",
+        "Original Cast"
+      ],
+
+      abilities: [
+        {
+          name: "Shield Powers",
+          symbol: "♡",
+          description:
+            "N/A"
+        },
+        {
+          name: "N/A",
+          symbol: "✧",
+          description:
+            "More details about Mary's abilities will be added later."
+        },
+        {
+          name: "N/A",
+          symbol: "❀",
+          description:
+            "More details about Mary's abilities will be added later."
+        },
+        {
+          name: "N/A",
+          symbol: "♡",
+          description:
+            "More details about Mary's abilities will be added later."
+        }
+      ],
+
+      backstory:
+        "Mary's backstory is still being developed. More information about her past, experiences, and role in the story will be added here.",
+
+      relationships: [
+        {
+          name: "Friends & Teammates",
+          role: "Connections",
+          description:
+            "Mary's friendships and connections with the other original characters will be added here."
+        },
+        {
+          name: "Rivals & Enemies",
+          role: "Opposition",
+          description:
+            "Mary's rivals and enemies have not been added yet."
+        }
+      ],
+
+      artwork: [
+        {
+          title: "Mary's Portrait",
+          subtitle: "Character artwork",
+          image: "images/Marypro.PNG"
+        },
+        {
+          title: "Mary's Reference Sheet",
+          subtitle: "Character design",
+          image: "images/MaryRefsheet.webp"
+        },
+        {
+          title: "More Mary Art",
+          subtitle: "Add your next artwork here",
+          image: ""
+        }
+      ]
+    };
+
+    function makePlaceholder(message, filename = "") {
+      const placeholder = document.createElement("div");
+      placeholder.className = "image-placeholder";
+
+      const symbol = document.createElement("div");
+      symbol.className = "bolt";
+      symbol.textContent = "♡";
+
+      const text = document.createElement("div");
+      text.textContent = message;
+
+      placeholder.append(symbol, text);
+
+      if (filename) {
+        const small = document.createElement("small");
+        small.textContent = filename;
+        placeholder.appendChild(small);
+      }
+
+      return placeholder;
+    }
+
+    function showImage(container, src, alt, options = {}) {
+      container.replaceChildren();
+
+      if (!src) {
+        container.appendChild(
+          makePlaceholder(
+            options.message || "Artwork coming soon",
+            options.filename || ""
+          )
+        );
+        return;
+      }
+
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = alt;
+      img.loading = "lazy";
+
+      img.addEventListener("error", () => {
+        container.replaceChildren(
+          makePlaceholder("Image not found", src)
+        );
+      }, { once: true });
+
+      container.appendChild(img);
+    }
+
+    function renderCharacter() {
+      document.title = `${character.name} | Character Profile`;
+
+      document.getElementById("character-name").textContent =
+        character.name;
+
+      document.getElementById("character-role").textContent =
+        character.role;
+
+      document.getElementById("character-description").textContent =
+        character.description;
+
+      const stats = [
+        ["Age", character.age],
+        ["Birthday", character.birthday],
+        ["Height", character.height],
+        ["Pronouns", character.pronouns],
+        ["Universe", character.universe],
+        ["Affiliation", character.affiliation]
+      ];
+
+      const statsContainer = document.getElementById("character-stats");
+      statsContainer.replaceChildren();
+
+      stats.forEach(([label, value]) => {
+        const stat = document.createElement("div");
+        stat.className = "stat";
+
+        const statLabel = document.createElement("span");
+        statLabel.className = "stat-label";
+        statLabel.textContent = label;
+
+        const statValue = document.createElement("span");
+        statValue.className = "stat-value";
+        statValue.textContent = value;
+
+        stat.append(statLabel, statValue);
+        statsContainer.appendChild(stat);
+      });
+
+      showImage(
+        document.getElementById("character-portrait"),
+        character.portrait,
+        `${character.name} portrait`,
+        {
+          message: "Add Mary's portrait",
+          filename: character.portrait
+        }
+      );
+
+      document.getElementById("character-personality").textContent =
+        character.personality;
+
+      const traits = document.getElementById("character-traits");
+      traits.replaceChildren();
+
+      character.traits.forEach(trait => {
+        const chip = document.createElement("span");
+        chip.className = "trait";
+        chip.textContent = trait;
+        traits.appendChild(chip);
+      });
+
+      const abilities = document.getElementById("character-abilities");
+      abilities.replaceChildren();
+
+      character.abilities.forEach(ability => {
+        const card = document.createElement("article");
+        card.className = "ability-card";
+
+        const symbol = document.createElement("div");
+        symbol.className = "ability-symbol";
+        symbol.textContent = ability.symbol;
+
+        const title = document.createElement("h3");
+        title.textContent = ability.name;
+
+        const description = document.createElement("p");
+        description.textContent = ability.description;
+
+        card.append(symbol, title, description);
+        abilities.appendChild(card);
+      });
+
+      document.getElementById("character-backstory").textContent =
+        character.backstory;
+
+      const relationships =
+        document.getElementById("character-relationships");
+
+      relationships.replaceChildren();
+
+      character.relationships.forEach(person => {
+        const card = document.createElement("article");
+        card.className = "relationship-card";
+
+        const role = document.createElement("span");
+        role.className = "relationship-role";
+        role.textContent = person.role;
+
+        const title = document.createElement("h3");
+        title.textContent = person.name;
+
+        const description = document.createElement("p");
+        description.textContent = person.description;
+
+        card.append(role, title, description);
+        relationships.appendChild(card);
+      });
+
+      showImage(
+        document.getElementById("character-reference"),
+        character.reference,
+        `${character.name} character reference sheet`,
+        {
+          message: "Add Mary's reference sheet",
+          filename: character.reference
+        }
+      );
+
+      const gallery = document.getElementById("character-gallery");
+      gallery.replaceChildren();
+
+      character.artwork.forEach(art => {
+        const card = document.createElement("article");
+        card.className = "art-card";
+
+        const media = document.createElement("div");
+        media.className = "art-media";
+
+        showImage(media, art.image, art.title, {
+          message: "Artwork coming soon",
+          filename: art.image
+        });
+
+        const caption = document.createElement("div");
+        caption.className = "art-caption";
+
+        const title = document.createElement("h3");
+        title.textContent = art.title;
+
+        const subtitle = document.createElement("p");
+        subtitle.textContent = art.subtitle || "Mary artwork";
+
+        caption.append(title, subtitle);
+        card.append(media, caption);
+        gallery.appendChild(card);
+      });
+    }
+
+    renderCharacter();
   </script>
+
+  <script src="page-transitions.js" defer></script>
 </body>
 </html>

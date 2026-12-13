@@ -1,0 +1,794 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jaden | Character Profile</title>
+
+  <link rel="stylesheet" href="page-transitions.css">
+  <script src="page-transitions.js" defer></script>
+
+  <style>
+    :root {
+      --background: #250B13;
+      --card: #45101F;
+      --card-light: #701B32;
+      --text: #FFF0F2;
+      --muted: #D5AAB4;
+      --red: #A62643;
+      --bright: #E3445E;
+      --rose: #FF718C;
+      --border: #873047;
+      --glow: rgba(227, 68, 94, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top right, rgba(227, 68, 94, 0.13), transparent 35%),
+        var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      width: 100%;
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      background: rgba(37, 11, 19, 0.9);
+    }
+
+    .site-logo {
+      color: var(--rose);
+      font-size: 0.85rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+
+    .back-link {
+      color: var(--muted);
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--rose);
+    }
+
+    main {
+      width: 88%;
+      max-width: 1100px;
+      margin: 55px auto 80px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 45px;
+      align-items: center;
+      margin-bottom: 75px;
+    }
+
+    .eyebrow {
+      color: var(--rose);
+      font-size: 0.78rem;
+      font-weight: bold;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 5.8rem);
+      line-height: 1;
+      color: var(--text);
+      margin-bottom: 15px;
+      letter-spacing: -3px;
+    }
+
+    .hero-subtitle {
+      color: var(--bright);
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+
+    .character-number {
+      display: inline-block;
+      padding: 7px 15px;
+      border: 1px solid var(--bright);
+      border-radius: 30px;
+      color: var(--rose);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      margin-bottom: 22px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px;
+      min-width: 0;
+    }
+
+    .stat-label {
+      color: var(--rose);
+      font-size: 0.68rem;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      color: var(--text);
+      font-size: 0.9rem;
+      overflow-wrap: anywhere;
+    }
+
+    .portrait-frame {
+      background: linear-gradient(145deg, var(--bright), var(--card));
+      padding: 7px;
+      border-radius: 22px;
+      box-shadow: 0 0 35px var(--glow);
+      min-height: 390px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      border-radius: 17px;
+      display: block;
+    }
+
+    .placeholder {
+      width: 100%;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 35px;
+      background: var(--card);
+      border: 1px dashed var(--bright);
+      border-radius: 15px;
+      color: var(--muted);
+    }
+
+    .placeholder-symbol {
+      color: var(--rose);
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .placeholder strong {
+      color: var(--rose);
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+    }
+
+    .placeholder p {
+      font-size: 0.85rem;
+      margin-top: 7px;
+    }
+
+    .section {
+      margin-bottom: 65px;
+      scroll-margin-top: 30px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 25px;
+    }
+
+    .section-icon {
+      width: 43px;
+      height: 43px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card-light);
+      color: var(--rose);
+      border-radius: 12px;
+      font-size: 1.2rem;
+    }
+
+    .section-kicker {
+      color: var(--rose);
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      line-height: 1.3;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .content-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 22px;
+    }
+
+    .content-card h3 {
+      color: var(--rose);
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .content-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .traits-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .trait {
+      background: var(--card-light);
+      border: 1px solid var(--border);
+      color: var(--rose);
+      padding: 8px 14px;
+      border-radius: 30px;
+      font-size: 0.82rem;
+    }
+
+    .reference-frame {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .reference-frame img {
+      max-width: 100%;
+      max-height: 750px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .reference-frame .placeholder {
+      min-height: 220px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .gallery-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      padding: 14px;
+    }
+
+    .gallery-caption h3 {
+      color: var(--rose);
+      font-size: 0.95rem;
+    }
+
+    .gallery-caption p {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 7%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .site-footer a {
+      color: var(--rose);
+    }
+
+    @media (max-width: 750px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-frame {
+        min-height: 300px;
+      }
+
+      .portrait-frame img {
+        height: 350px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 500px) {
+      main {
+        width: 90%;
+        margin-top: 35px;
+      }
+
+      .content-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .site-header {
+        padding: 18px 5%;
+      }
+
+      h1 {
+        font-size: 3.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="site-logo">MY ART PORTFOLIO</a>
+    <a href="characters.html" class="back-link">← Character Archive</a>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-info">
+        <div class="eyebrow">The Original Cast</div>
+        <div class="character-number">CHARACTER #017</div>
+
+        <h1 id="character-name">Jaden</h1>
+
+        <p class="hero-subtitle" id="character-role">Coming Soon</p>
+
+        <p class="hero-description" id="character-description"></p>
+
+        <div class="stats-grid" id="character-stats"></div>
+      </div>
+
+      <div class="portrait-frame" id="character-portrait"></div>
+    </section>
+
+    <!-- PERSONALITY -->
+    <section class="section" id="personality">
+      <div class="section-heading">
+        <div class="section-icon">✦</div>
+        <div>
+          <div class="section-kicker">Get to know him</div>
+          <h2>Personality & Traits</h2>
+        </div>
+      </div>
+
+      <div class="content-grid" id="personality-content"></div>
+      <div class="traits-list" id="character-traits"></div>
+    </section>
+
+    <!-- ABILITIES -->
+    <section class="section" id="abilities">
+      <div class="section-heading">
+        <div class="section-icon">✧</div>
+        <div>
+          <div class="section-kicker">What makes him unique</div>
+          <h2>Powers & Abilities</h2>
+        </div>
+      </div>
+
+      <div class="content-grid" id="abilities-content"></div>
+    </section>
+
+    <!-- BACKSTORY -->
+    <section class="section" id="backstory">
+      <div class="section-heading">
+        <div class="section-icon">📖</div>
+        <div>
+          <div class="section-kicker">His story</div>
+          <h2>Backstory & Lore</h2>
+        </div>
+      </div>
+
+      <div class="content-grid" id="backstory-content"></div>
+    </section>
+
+    <!-- RELATIONSHIPS -->
+    <section class="section" id="relationships">
+      <div class="section-heading">
+        <div class="section-icon">♡</div>
+        <div>
+          <div class="section-kicker">The people around him</div>
+          <h2>Relationships</h2>
+        </div>
+      </div>
+
+      <div class="content-grid" id="relationships-content"></div>
+    </section>
+
+    <!-- REFERENCE SHEET -->
+    <section class="section" id="reference">
+      <div class="section-heading">
+        <div class="section-icon">🎨</div>
+        <div>
+          <div class="section-kicker">Artist reference</div>
+          <h2>Character Reference Sheet</h2>
+        </div>
+      </div>
+
+      <div class="reference-frame" id="character-reference"></div>
+    </section>
+
+    <!-- ARTWORK GALLERY -->
+    <section class="section" id="gallery">
+      <div class="section-heading">
+        <div class="section-icon">✧</div>
+        <div>
+          <div class="section-kicker">Art collection</div>
+          <h2>Artwork Gallery</h2>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="character-artwork"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© JustAArtist · Character Archive</p>
+    <p><a href="characters.html">Back to Characters</a> · <a href="#">Back to Top ↑</a></p>
+  </footer>
+
+  <script>
+    const character = {
+      name: "Jaden",
+      role: "Coming Soon",
+      universe: "Coming Soon",
+      age: "Coming Soon",
+      birthday: "April 30th",
+      height: "5'10 177.8cm",
+      pronouns: "He/Him",
+      affiliation: "Coming Soon",
+
+      portrait: "",
+      reference: "images/JadenRef.webp",
+
+      description:
+        "More about his story is coming soon.",
+
+      personality: [
+        {
+          title: "Personality",
+          description: "Coming Soon."
+        },
+        {
+          title: "Heritage",
+          description: "N/A"
+        }
+      ],
+
+      traits: [
+        "More Coming Soon"
+      ],
+
+      abilities: [
+        {
+          name: "Powers",
+          symbol: "✦",
+          description: "Coming Soon."
+        }
+      ],
+
+      backstory: [
+        {
+          title: "Backstory",
+          description: "Jaden's story is still being developed."
+        }
+      ],
+
+      relationships: [
+        {
+          name: "Relationships",
+          role: "Coming Soon",
+          description: "More information about Jaden's relationships will be added later."
+        }
+      ],
+
+      artwork: []
+    };
+
+    function makePlaceholder(title = "Coming Soon", message = "More information will be added soon.") {
+      return `
+        <div class="placeholder">
+          <div class="placeholder-symbol">✧</div>
+          <strong>${title}</strong>
+          <p>${message}</p>
+        </div>
+      `;
+    }
+
+    function showImage(container, src, alt, placeholderTitle = "Coming Soon") {
+      if (!src) {
+        container.innerHTML = makePlaceholder(
+          placeholderTitle,
+          "Artwork will be added here."
+        );
+        return;
+      }
+
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = alt;
+
+      img.onerror = () => {
+        container.innerHTML = makePlaceholder(
+          placeholderTitle,
+          "Image could not be loaded. Check the image filename."
+        );
+      };
+
+      container.innerHTML = "";
+      container.appendChild(img);
+    }
+
+    function addTextCard(container, title, description, extra = "") {
+      const card = document.createElement("article");
+      card.className = "content-card";
+
+      const heading = document.createElement("h3");
+      heading.textContent = title;
+
+      const paragraph = document.createElement("p");
+      paragraph.textContent = description;
+
+      card.appendChild(heading);
+      card.appendChild(paragraph);
+
+      if (extra) {
+        const extraText = document.createElement("p");
+        extraText.textContent = extra;
+        extraText.style.marginTop = "10px";
+        card.appendChild(extraText);
+      }
+
+      container.appendChild(card);
+    }
+
+    function renderCharacter() {
+      document.getElementById("character-name").textContent = character.name;
+      document.getElementById("character-role").textContent = character.role;
+      document.getElementById("character-description").textContent =
+        character.description;
+
+      // STATS
+      const statsContainer = document.getElementById("character-stats");
+
+      const stats = [
+        ["Age", character.age],
+        ["Birthday", character.birthday],
+        ["Height", character.height],
+        ["Pronouns", character.pronouns],
+        ["Universe", character.universe],
+        ["Affiliation", character.affiliation]
+      ];
+
+      statsContainer.innerHTML = stats.map(([label, value]) => `
+        <div class="stat">
+          <span class="stat-label">${label}</span>
+          <span class="stat-value">${value}</span>
+        </div>
+      `).join("");
+
+      // PORTRAIT
+      showImage(
+        document.getElementById("character-portrait"),
+        character.portrait,
+        character.name + " portrait",
+        "Portrait Coming Soon"
+      );
+
+      // PERSONALITY
+      const personalityContainer =
+        document.getElementById("personality-content");
+
+      if (character.personality.length) {
+        character.personality.forEach(item => {
+          addTextCard(
+            personalityContainer,
+            item.title,
+            item.description
+          );
+        });
+      } else {
+        personalityContainer.innerHTML = makePlaceholder();
+      }
+
+      // TRAITS
+      const traitsContainer =
+        document.getElementById("character-traits");
+
+      traitsContainer.innerHTML = character.traits.map(trait => `
+        <span class="trait">${trait}</span>
+      `).join("");
+
+      // ABILITIES
+      const abilitiesContainer =
+        document.getElementById("abilities-content");
+
+      if (character.abilities.length) {
+        character.abilities.forEach(item => {
+          addTextCard(
+            abilitiesContainer,
+            item.symbol + " " + item.name,
+            item.description
+          );
+        });
+      } else {
+        abilitiesContainer.innerHTML = makePlaceholder();
+      }
+
+      // BACKSTORY
+      const backstoryContainer =
+        document.getElementById("backstory-content");
+
+      if (character.backstory.length) {
+        character.backstory.forEach(item => {
+          addTextCard(
+            backstoryContainer,
+            item.title,
+            item.description
+          );
+        });
+      } else {
+        backstoryContainer.innerHTML = makePlaceholder();
+      }
+
+      // RELATIONSHIPS
+      const relationshipsContainer =
+        document.getElementById("relationships-content");
+
+      if (character.relationships.length) {
+        character.relationships.forEach(item => {
+          addTextCard(
+            relationshipsContainer,
+            item.name,
+            item.description,
+            item.role
+          );
+        });
+      } else {
+        relationshipsContainer.innerHTML = makePlaceholder();
+      }
+
+      // REFERENCE SHEET
+      showImage(
+        document.getElementById("character-reference"),
+        character.reference,
+        character.name + " reference sheet",
+        "Reference Sheet Coming Soon"
+      );
+
+      // ARTWORK GALLERY
+      const artworkContainer =
+        document.getElementById("character-artwork");
+
+      if (character.artwork.length) {
+        character.artwork.forEach(item => {
+          const card = document.createElement("article");
+          card.className = "gallery-item";
+
+          const imageContainer = document.createElement("div");
+
+          if (item.image) {
+            const img = document.createElement("img");
+            img.src = item.image;
+            img.alt = item.title;
+
+            img.onerror = () => {
+              imageContainer.innerHTML = makePlaceholder(
+                "Artwork Coming Soon",
+                "This artwork could not be loaded."
+              );
+            };
+
+            imageContainer.appendChild(img);
+          } else {
+            imageContainer.innerHTML = makePlaceholder();
+          }
+
+          const caption = document.createElement("div");
+          caption.className = "gallery-caption";
+          caption.innerHTML = `
+            <h3>${item.title}</h3>
+            <p>${item.subtitle}</p>
+          `;
+
+          card.appendChild(imageContainer);
+          card.appendChild(caption);
+          artworkContainer.appendChild(card);
+        });
+      } else {
+        artworkContainer.innerHTML = makePlaceholder(
+          "Artwork Coming Soon",
+          "Jaden's artwork gallery will be updated here."
+        );
+      }
+    }
+
+    renderCharacter();
+  </script>
+
+</body>
+</html>

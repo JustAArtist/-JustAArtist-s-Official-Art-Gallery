@@ -3,17 +3,24 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Sentai | Character Profile</title>
+
+  <link rel="stylesheet" href="page-transitions.css">
 
   <style>
     :root {
-      --background: #171719;
-      --card: #242428;
-      --text: #f5f0ed;
-      --muted: #b7afb2;
-      --red: #d94359;
-      --border: #41363b;
+      --background: #07111f;
+      --card: #0d1c30;
+      --card-light: #122640;
+      --text: #edf7ff;
+      --muted: #a8c0d8;
+      --blue: #43aaff;
+      --cyan: #76f2ff;
+      --purple: #8588ff;
+      --border: #254765;
+      --glow: rgba(67, 170, 255, 0.24);
     }
 
     * {
@@ -22,361 +29,643 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 90px;
     }
 
     body {
       margin: 0;
-      background: var(--background);
+      background:
+        radial-gradient(ellipse at 10% 5%, #102b4b 0, transparent 35%),
+        radial-gradient(ellipse at 90% 35%, #101d42 0, transparent 32%),
+        var(--background);
       color: var(--text);
-      font-family: Arial, sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       line-height: 1.7;
     }
 
     a {
-      color: var(--red);
+      color: var(--cyan);
       text-decoration: none;
     }
 
     a:hover {
-      color: #ff8496;
+      color: white;
     }
 
-    header {
-      padding: 18px 6%;
-      border-bottom: 1px solid var(--border);
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background: var(--blue);
+      color: #07111f;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 20px;
+      padding: 18px 7%;
+      background: rgba(7, 17, 31, 0.88);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px);
     }
 
     .logo {
-      color: var(--red);
-      font-weight: bold;
+      color: var(--text);
+      font-weight: 900;
       letter-spacing: 2px;
+      font-size: 0.9rem;
+    }
+
+    .logo span {
+      color: var(--blue);
     }
 
     .back-link {
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--cyan);
     }
 
     main {
-      width: 90%;
       max-width: 1100px;
-      margin: 35px auto 70px;
+      width: 88%;
+      margin: auto;
+      padding: 50px 0 80px;
     }
 
     .hero {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 35px;
+      grid-template-columns: 1fr 0.85fr;
+      gap: 45px;
       align-items: center;
-      padding: 25px 0 45px;
+      margin-bottom: 65px;
     }
 
     .eyebrow {
-      color: var(--red);
-      font-size: 0.8rem;
-      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--cyan);
+      font-size: 0.78rem;
+      font-weight: 800;
       letter-spacing: 3px;
       text-transform: uppercase;
     }
 
-    h1 {
-      font-size: clamp(2.8rem, 7vw, 5rem);
-      line-height: 1.05;
-      margin: 10px 0;
-    }
-
-    h2 {
-      margin-top: 0;
-      font-size: 1.7rem;
-    }
-
-    h2::after {
+    .eyebrow::before {
       content: "";
-      display: block;
-      width: 55px;
-      height: 3px;
-      background: var(--red);
-      margin-top: 8px;
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--blue);
     }
 
-    h3 {
-      margin-bottom: 5px;
+    h1 {
+      margin: 12px 0 0;
+      font-size: clamp(3.8rem, 10vw, 7rem);
+      line-height: 0.95;
+      letter-spacing: -4px;
+      text-shadow: 0 0 35px var(--glow);
     }
 
-    .muted {
+    .hero-subtitle {
+      margin: 17px 0;
+      color: var(--blue);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .description {
+      max-width: 540px;
       color: var(--muted);
-    }
-
-    .portrait {
-      min-height: 360px;
-      height: 100%;
-      max-height: 560px;
-      position: relative;
-      overflow: hidden;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      background:
-        radial-gradient(ellipse at 50% 30%, #632331, #242428 65%);
-    }
-
-    .portrait img {
-      width: 100%;
-      height: 100%;
-      min-height: 360px;
-      max-height: 560px;
-      display: block;
-      object-fit: contain;
-      position: absolute;
-      inset: 0;
-    }
-
-    .placeholder {
-      min-height: 200px;
-      padding: 25px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      color: var(--muted);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      background: #1e1e22;
-    }
-
-    .portrait .placeholder {
-      height: 100%;
-      min-height: 360px;
-      border: 0;
-      background: transparent;
-    }
-
-    .placeholder strong {
-      color: var(--red);
-      font-size: 1.1rem;
+      font-size: 1.04rem;
     }
 
     .stats {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 22px;
+      gap: 12px;
+      margin-top: 28px;
     }
 
     .stat {
-      background: var(--card);
+      padding: 14px 16px;
+      background: linear-gradient(135deg, var(--card-light), var(--card));
       border: 1px solid var(--border);
-      padding: 12px;
-      border-radius: 10px;
+      border-left: 3px solid var(--blue);
+      border-radius: 8px;
     }
 
-    .stat span {
+    .stat-label {
       display: block;
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      letter-spacing: 1px;
     }
 
-    .stat strong {
+    .stat-value {
+      display: block;
+      margin-top: 3px;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .portrait-frame {
+      position: relative;
+      min-height: 420px;
+      overflow: hidden;
+      padding: 10px;
+      background: linear-gradient(145deg, var(--cyan), #2766d8, #5554a8);
+      border-radius: 18px;
+      box-shadow: 0 0 35px var(--glow);
+    }
+
+    .portrait-frame::before {
+      content: "⚡";
+      position: absolute;
+      top: 12px;
+      right: 20px;
+      z-index: 2;
+      color: white;
+      font-size: 2rem;
+      text-shadow: 0 0 18px var(--cyan);
+    }
+
+    .portrait {
+      position: relative;
+      height: 100%;
+      min-height: 400px;
+      overflow: hidden;
+      background: var(--card);
+      border-radius: 12px;
+    }
+
+    .portrait img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .image-placeholder {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 230px;
+      padding: 25px;
+      color: var(--muted);
+      text-align: center;
+      background:
+        radial-gradient(circle at center, #193c63, transparent 65%),
+        var(--card);
+    }
+
+    .image-placeholder .bolt {
+      margin-bottom: 10px;
+      color: var(--cyan);
+      font-size: 2.5rem;
+      text-shadow: 0 0 20px var(--blue);
+    }
+
+    .image-placeholder small {
+      display: block;
+      margin-top: 5px;
+      font-size: 0.75rem;
       overflow-wrap: anywhere;
     }
 
     .section {
-      margin-top: 38px;
-      scroll-margin-top: 20px;
+      margin-top: 55px;
+      scroll-margin-top: 100px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .section-icon {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 43px;
+      height: 43px;
+      color: var(--cyan);
+      background: #102a47;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1.35rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      letter-spacing: -0.5px;
+    }
+
+    .section-kicker {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.83rem;
     }
 
     .panel {
-      background: var(--card);
+      padding: 27px;
+      background: linear-gradient(135deg, rgba(18, 38, 64, 0.96), rgba(13, 28, 48, 0.96));
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 24px;
     }
 
-    .tag-list {
+    .panel p {
+      margin-top: 0;
+      color: var(--muted);
+    }
+
+    .panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .traits {
       display: flex;
       flex-wrap: wrap;
       gap: 9px;
-      padding: 0;
-      list-style: none;
+      margin-top: 22px;
     }
 
-    .tag-list li {
-      border: 1px solid var(--red);
-      color: #ffb5c0;
-      background: #301c22;
-      padding: 6px 12px;
+    .trait {
+      padding: 7px 13px;
+      color: #c9f7ff;
+      background: rgba(67, 170, 255, 0.1);
+      border: 1px solid #28567a;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.82rem;
     }
 
-    .grid {
+    .abilities-grid,
+    .relationships-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
 
-    .mini-card {
+    .ability-card,
+    .relationship-card {
+      padding: 23px;
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 18px;
       border-radius: 12px;
-      min-width: 0;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
 
-    .mini-card p {
+    .ability-card:hover,
+    .relationship-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue);
+      box-shadow: 0 8px 28px rgba(67, 170, 255, 0.09);
+    }
+
+    .ability-symbol {
+      margin-bottom: 10px;
+      color: var(--cyan);
+      font-size: 1.5rem;
+    }
+
+    .ability-card h3,
+    .relationship-card h3 {
+      margin: 0 0 9px;
+      font-size: 1.05rem;
+    }
+
+    .ability-card p,
+    .relationship-card p {
+      margin: 0;
       color: var(--muted);
-      margin-bottom: 0;
+      font-size: 0.92rem;
     }
 
-    .art-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 15px;
+    .relationship-role {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--cyan);
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
     }
 
-    .artwork {
-      min-width: 0;
+    .reference-frame {
+      overflow: hidden;
+      padding: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
     }
 
-    .artwork img {
+    .reference-frame img {
       display: block;
       width: 100%;
-      height: 240px;
-      object-fit: contain;
-      background: #1e1e22;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .reference-frame .image-placeholder {
+      border-radius: 8px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .art-card {
+      min-width: 0;
+      overflow: hidden;
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
     }
 
-    .artwork .placeholder {
-      min-height: 240px;
-      height: 240px;
+    .art-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--cyan);
+      box-shadow: 0 10px 30px var(--glow);
     }
 
-    .artwork p {
-      margin: 7px 0 0;
+    .art-media {
+      min-height: 220px;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #0a1727;
+    }
+
+    .art-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s;
+    }
+
+    .art-card:hover .art-media img {
+      transform: scale(1.04);
+    }
+
+    .art-caption {
+      padding: 14px 16px;
+    }
+
+    .art-caption h3 {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .art-caption p {
+      margin: 4px 0 0;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.78rem;
     }
 
-    footer {
+    .footer {
+      padding: 27px 7%;
+      color: var(--muted);
       text-align: center;
-      padding: 25px;
       border-top: 1px solid var(--border);
-      color: var(--muted);
+      font-size: 0.82rem;
     }
 
-    @media (max-width: 700px) {
+    .footer span {
+      color: var(--cyan);
+    }
+
+    .back-top {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--cyan);
+    }
+
+    @media (max-width: 760px) {
+      .site-header {
+        padding: 15px 5%;
+      }
+
+      main {
+        width: 90%;
+        padding-top: 35px;
+      }
+
       .hero {
         grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .portrait-frame {
+        min-height: 350px;
       }
 
       .portrait {
-        min-height: 300px;
+        min-height: 330px;
       }
 
-      .portrait img,
-      .portrait .placeholder {
-        min-height: 300px;
-      }
-
-      .grid,
-      .art-grid {
+      .abilities-grid,
+      .relationships-grid {
         grid-template-columns: 1fr;
       }
 
-      .artwork img {
-        height: 300px;
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .art-media {
+        min-height: 180px;
+      }
+
+      .panel {
+        padding: 21px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .art-media {
+        aspect-ratio: 4 / 4;
+      }
+
+      .stats {
+        gap: 9px;
+      }
+
+      .stat {
+        padding: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
-  <link rel="stylesheet" href="page-transitions.css">
-<script src="page-transitions.js" defer></script>
 </head>
 
-<body>
-  <header>
-    <a class="logo" href="index.html">MY ART PORTFOLIO</a>
-    <a class="back-link" href="characters.html">
-      ← All Characters
-    </a>
+<body id="top">
+
+  <header class="site-header">
+    <a class="logo" href="index.html">MY ART <span>PORTFOLIO</span></a>
+    <a class="back-link" href="characters.html">← Character Directory</a>
   </header>
 
   <main>
-    <section class="hero" id="top">
+
+    <!-- CHARACTER INTRODUCTION -->
+    <section class="hero">
       <div>
-        <p class="eyebrow">Character Database</p>
+        <span class="eyebrow">Character Database · 001</span>
+
         <h1 id="character-name">Sentai</h1>
-        <p class="muted" id="character-role">Character role goes here</p>
-        <p id="short-description">
-          Add a short introduction to this character here.
-        </p>
 
-        <div class="stats" id="stats"></div>
+        <p class="hero-subtitle" id="character-role">Main Character</p>
+
+        <p class="description" id="character-description"></p>
+
+        <div class="stats" id="character-stats"></div>
       </div>
 
-      <div class="portrait" id="portrait"></div>
+      <div class="portrait-frame">
+        <div class="portrait" id="character-portrait"></div>
+      </div>
     </section>
 
+    <!-- PERSONALITY -->
     <section class="section" id="personality">
-      <h2>Personality & Traits</h2>
+      <div class="section-heading">
+        <div class="section-icon">◈</div>
+        <div>
+          <h2>Personality &amp; Traits</h2>
+          <p class="section-kicker">The person behind the power</p>
+        </div>
+      </div>
+
       <div class="panel">
-        <p id="personality-text"></p>
-        <ul class="tag-list" id="traits"></ul>
+        <p id="character-personality"></p>
+        <div class="traits" id="character-traits"></div>
       </div>
     </section>
 
-    <section class="section" id="powers">
-      <h2>Powers & Abilities</h2>
-      <div class="grid" id="abilities"></div>
+    <!-- POWERS -->
+    <section class="section" id="abilities">
+      <div class="section-heading">
+        <div class="section-icon">⚡</div>
+        <div>
+          <h2>Powers &amp; Abilities</h2>
+          <p class="section-kicker">Lightning, mental energy, and combat potential</p>
+        </div>
+      </div>
+
+      <div class="abilities-grid" id="character-abilities"></div>
     </section>
 
-    <section class="section" id="lore">
-      <h2>Backstory & Lore</h2>
+    <!-- BACKSTORY -->
+    <section class="section" id="backstory">
+      <div class="section-heading">
+        <div class="section-icon">⌁</div>
+        <div>
+          <h2>Backstory &amp; Lore</h2>
+          <p class="section-kicker">The events that shape a character</p>
+        </div>
+      </div>
+
       <div class="panel">
-        <p id="backstory"></p>
+        <p id="character-backstory"></p>
       </div>
     </section>
 
+    <!-- RELATIONSHIPS -->
     <section class="section" id="relationships">
-      <h2>Relationships</h2>
-      <div class="grid" id="relationships-grid"></div>
+      <div class="section-heading">
+        <div class="section-icon">◇</div>
+        <div>
+          <h2>Relationships</h2>
+          <p class="section-kicker">Allies, rivals, and important connections</p>
+        </div>
+      </div>
+
+      <div class="relationships-grid" id="character-relationships"></div>
     </section>
 
+    <!-- REFERENCE SHEET -->
     <section class="section" id="reference">
-      <h2>Character Reference Sheet</h2>
-      <p class="muted">
-        Design references, outfits, colors, and alternate views.
-      </p>
-      <div id="reference-sheet"></div>
+      <div class="section-heading">
+        <div class="section-icon">▧</div>
+        <div>
+          <h2>Character Reference Sheet</h2>
+          <p class="section-kicker">Design details and visual references</p>
+        </div>
+      </div>
+
+      <div class="reference-frame" id="character-reference"></div>
     </section>
 
+    <!-- ART GALLERY -->
     <section class="section" id="gallery">
-      <h2>Artwork Gallery</h2>
-      <p class="muted">
-        Illustrations, sketches, finished pieces, and other artwork.
-      </p>
-      <div class="art-grid" id="art-gallery"></div>
+      <div class="section-heading">
+        <div class="section-icon">✧</div>
+        <div>
+          <h2>Artwork Gallery</h2>
+          <p class="section-kicker">Art, memories, and moments featuring Sentai</p>
+        </div>
+      </div>
+
+      <div class="gallery" id="character-gallery"></div>
     </section>
+
   </main>
 
-  <footer>
-    <p id="footer-text">Character Database • My Art Portfolio</p>
-    <a href="#top">Back to top ↑</a>
+  <footer class="footer">
+    <p>Character archive · <span>Sentai</span> · Created by JustAArtist</p>
+    <a class="back-top" href="#top">↑ Back to top</a>
   </footer>
 
   <script>
     /*
-      EDIT THIS SECTION TO CUSTOMIZE THIS CHARACTER.
-      Keep the quotation marks and commas in place.
+      SENTAI'S CHARACTER DATA
+
+      You can edit the text below whenever you want.
+      Image paths should match the names of your files
+      inside your images folder.
     */
 
     const character = {
@@ -384,7 +673,8 @@
       role: "Main Character",
       universe: "Your Manga Universe",
       age: "17",
-      height: "5'10, 177.8cm",
+      birthday: "September 21",
+      height: "5'10\" (177.8 cm)",
       pronouns: "He/Him",
       affiliation: "Not added yet",
 
@@ -392,211 +682,282 @@
       reference: "images/sentairefsheet.webp",
 
       description:
-        "Write a short introduction that tells readers who Sentai is.",
+        "Not added yet",
 
       personality:
-        "Describe Sentai's personality, values, flaws, and what motivates him.",
+        "Not added yet",
 
       traits: [
-        "Add a trait",
-        "Add another trait",
-        "Add a third trait"
+        "Determined",
+        "Aggressive",
+        "Family oriented",
+        "Introverted unless with trusted people",
+        "Powerful potential"
       ],
 
       abilities: [
         {
-          name: "Ability One",
-          description: "Describe this power and what it can do."
+          name: "Lightning",
+          symbol: "⚡",
+          description:
+            "Not added yet."
         },
         {
-          name: "Ability Two",
-          description: "Describe another power or fighting skill."
+          name: "Mind (placeholder)",
+          symbol: "◈",
+          description:
+            "Not added yet."
         },
         {
-          name: "Strengths",
-          description: "Describe what this character does particularly well."
+          name: "N/A",
+          symbol: "N/A",
+          description:
+            "N/A."
         },
         {
-          name: "Weaknesses",
-          description: "Describe limits, risks, or challenges."
+          name: "N/A",
+          symbol: "N/A",
+          description:
+            "N/A."
         }
       ],
 
       backstory:
-        "Write the character's history here. You can include their childhood, important events, goals, secrets, and place in the main story.",
+        "Not added yet.",
 
       relationships: [
         {
-          name: "Friend",
-          role: "Friend",
-          description: "Describe this relationship."
+          name: "Teamates",
+          role: "Friends & Teammates",
+          description:
+            "Sakina, Noi, Kazuto, Mary, Danuji, Elsa, Takumi, Zeni"
         },
         {
-          name: "Rival",
-          role: "Rival",
-          description: "Describe this relationship."
+          name: "Rivals & Enemies",
+          role: "Opposition",
+          description:
+            "Not added yet."
         }
       ],
 
       artwork: [
         {
-          title: "Artwork One",
-          image: "images/sentai-art-1.png"
+          title: "Sentai's Birthday 2026",
+          subtitle: "Birthday artwork · 2026",
+          image: "images/sentaibirthday2026.webp"
         },
         {
-          title: "Artwork Two",
-          image: ""
+          title: "Character Portrait",
+          subtitle: "Character artwork",
+          image: "images/Sentaiface.PNG"
         },
         {
-          title: "Artwork Three",
+          title: "More Sentai Art",
+          subtitle: "Add your next artwork here",
           image: ""
         }
       ]
     };
 
-    /*
-      YOU SHOULDN'T NEED TO EDIT THE CODE BELOW THIS LINE.
-    */
+    function makePlaceholder(message, filename = "") {
+      const placeholder = document.createElement("div");
+      placeholder.className = "image-placeholder";
 
-    function showImage(container, src, alt, fallbackTitle) {
+      const bolt = document.createElement("div");
+      bolt.className = "bolt";
+      bolt.textContent = "⚡";
+
+      const text = document.createElement("div");
+      text.textContent = message;
+
+      placeholder.append(bolt, text);
+
+      if (filename) {
+        const small = document.createElement("small");
+        small.textContent = filename;
+        placeholder.appendChild(small);
+      }
+
+      return placeholder;
+    }
+
+    function showImage(container, src, alt, options = {}) {
       container.replaceChildren();
 
       if (!src) {
-        showPlaceholder(container, fallbackTitle);
+        container.appendChild(
+          makePlaceholder(
+            options.message || "Artwork coming soon",
+            options.filename || ""
+          )
+        );
         return;
       }
 
       const img = document.createElement("img");
       img.src = src;
       img.alt = alt;
+      img.loading = "lazy";
 
-      img.onerror = () => {
-        showPlaceholder(container, fallbackTitle);
-      };
+      img.addEventListener("error", () => {
+        container.replaceChildren(
+          makePlaceholder("Image not found", src)
+        );
+      }, { once: true });
 
       container.appendChild(img);
     }
 
-    function showPlaceholder(container, title) {
-      container.replaceChildren();
+    function renderCharacter() {
+      document.title = `${character.name} | Character Profile`;
 
-      const placeholder = document.createElement("div");
-      placeholder.className = "placeholder";
+      document.getElementById("character-name").textContent =
+        character.name;
 
-      const heading = document.createElement("strong");
-      heading.textContent = title;
+      document.getElementById("character-role").textContent =
+        character.role;
 
-      const note = document.createElement("span");
-      note.textContent = "Artwork will appear here when you add an image.";
+      document.getElementById("character-description").textContent =
+        character.description;
 
-      placeholder.append(heading, note);
-      container.appendChild(placeholder);
-    }
+      const stats = [
+        ["Age", character.age],
+        ["Birthday", character.birthday],
+        ["Height", character.height],
+        ["Pronouns", character.pronouns],
+        ["Universe", character.universe],
+        ["Affiliation", character.affiliation]
+      ];
 
-    function addTextCard(container, title, description) {
-      const card = document.createElement("article");
-      card.className = "mini-card";
+      const statsContainer = document.getElementById("character-stats");
+      statsContainer.replaceChildren();
 
-      const heading = document.createElement("h3");
-      heading.textContent = title;
+      stats.forEach(([label, value]) => {
+        const stat = document.createElement("div");
+        stat.className = "stat";
 
-      const paragraph = document.createElement("p");
-      paragraph.textContent = description;
+        const statLabel = document.createElement("span");
+        statLabel.className = "stat-label";
+        statLabel.textContent = label;
 
-      card.append(heading, paragraph);
-      container.appendChild(card);
-    }
+        const statValue = document.createElement("span");
+        statValue.className = "stat-value";
+        statValue.textContent = value;
 
-    document.title = character.name + " | Character Profile";
-    document.getElementById("character-name").textContent =
-      character.name;
-    document.getElementById("character-role").textContent =
-      character.role + " • " + character.universe;
-    document.getElementById("short-description").textContent =
-      character.description;
-    document.getElementById("personality-text").textContent =
-      character.personality;
-    document.getElementById("backstory").textContent =
-      character.backstory;
-    document.getElementById("footer-text").textContent =
-      character.name + " • Character Database";
-
-    showImage(
-      document.getElementById("portrait"),
-      character.portrait,
-      character.name + " portrait",
-      "Portrait Coming Soon"
-    );
-
-    const stats = document.getElementById("stats");
-
-    [
-      ["Age", character.age],
-      ["Height", character.height],
-      ["Pronouns", character.pronouns],
-      ["Affiliation", character.affiliation]
-    ].forEach(([label, value]) => {
-      const box = document.createElement("div");
-      box.className = "stat";
-
-      const small = document.createElement("span");
-      small.textContent = label;
-
-      const strong = document.createElement("strong");
-      strong.textContent = value;
-
-      box.append(small, strong);
-      stats.appendChild(box);
-    });
-
-    character.traits.forEach(trait => {
-      const item = document.createElement("li");
-      item.textContent = trait;
-      document.getElementById("traits").appendChild(item);
-    });
-
-    character.abilities.forEach(ability => {
-      addTextCard(
-        document.getElementById("abilities"),
-        ability.name,
-        ability.description
-      );
-    });
-
-    character.relationships.forEach(person => {
-      addTextCard(
-        document.getElementById("relationships-grid"),
-        person.name + " — " + person.role,
-        person.description
-      );
-    });
-
-    showImage(
-      document.getElementById("reference-sheet"),
-      character.reference,
-      character.name + " reference sheet",
-      "Reference Sheet Coming Soon"
-    );
-
-    character.artwork.forEach((piece, index) => {
-      const figure = document.createElement("figure");
-      figure.className = "artwork";
-
-      const media = document.createElement("div");
+        stat.append(statLabel, statValue);
+        statsContainer.appendChild(stat);
+      });
 
       showImage(
-        media,
-        piece.image,
-        character.name + " - " + piece.title,
-        "Artwork " + (index + 1) + " Coming Soon"
+        document.getElementById("character-portrait"),
+        character.portrait,
+        `${character.name} portrait`,
+        { message: "Add Sentai's portrait", filename: character.portrait }
       );
 
-      const caption = document.createElement("p");
-      caption.textContent = piece.title;
+      document.getElementById("character-personality").textContent =
+        character.personality;
 
-      figure.append(media, caption);
-      document.getElementById("art-gallery").appendChild(figure);
-    });
+      const traits = document.getElementById("character-traits");
+      traits.replaceChildren();
+
+      character.traits.forEach(trait => {
+        const chip = document.createElement("span");
+        chip.className = "trait";
+        chip.textContent = trait;
+        traits.appendChild(chip);
+      });
+
+      const abilities = document.getElementById("character-abilities");
+      abilities.replaceChildren();
+
+      character.abilities.forEach(ability => {
+        const card = document.createElement("article");
+        card.className = "ability-card";
+
+        const symbol = document.createElement("div");
+        symbol.className = "ability-symbol";
+        symbol.textContent = ability.symbol;
+
+        const title = document.createElement("h3");
+        title.textContent = ability.name;
+
+        const description = document.createElement("p");
+        description.textContent = ability.description;
+
+        card.append(symbol, title, description);
+        abilities.appendChild(card);
+      });
+
+      document.getElementById("character-backstory").textContent =
+        character.backstory;
+
+      const relationships =
+        document.getElementById("character-relationships");
+
+      relationships.replaceChildren();
+
+      character.relationships.forEach(person => {
+        const card = document.createElement("article");
+        card.className = "relationship-card";
+
+        const role = document.createElement("span");
+        role.className = "relationship-role";
+        role.textContent = person.role;
+
+        const title = document.createElement("h3");
+        title.textContent = person.name;
+
+        const description = document.createElement("p");
+        description.textContent = person.description;
+
+        card.append(role, title, description);
+        relationships.appendChild(card);
+      });
+
+      showImage(
+        document.getElementById("character-reference"),
+        character.reference,
+        `${character.name} character reference sheet`,
+        {
+          message: "Add Sentai's reference sheet",
+          filename: character.reference
+        }
+      );
+
+      const gallery = document.getElementById("character-gallery");
+      gallery.replaceChildren();
+
+      character.artwork.forEach(art => {
+        const card = document.createElement("article");
+        card.className = "art-card";
+
+        const media = document.createElement("div");
+        media.className = "art-media";
+
+        showImage(media, art.image, art.title, {
+          message: "Artwork coming soon",
+          filename: art.image
+        });
+
+        const caption = document.createElement("div");
+        caption.className = "art-caption";
+
+        const title = document.createElement("h3");
+        title.textContent = art.title;
+
+        const subtitle = document.createElement("p");
+        subtitle.textContent = art.subtitle || "Sentai artwork";
+
+        caption.append(title, subtitle);
+        card.append(media, caption);
+        gallery.appendChild(card);
+      });
+    }
+
+    renderCharacter();
   </script>
+
+  <script src="page-transitions.js" defer></script>
 </body>
 </html>

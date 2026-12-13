@@ -3,17 +3,24 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sentai | Character Profile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Danuji | Character Database</title>
+
+  <link rel="stylesheet" href="page-transitions.css">
+  <script src="page-transitions.js" defer></script>
 
   <style>
     :root {
-      --background: #171719;
-      --card: #242428;
-      --text: #f5f0ed;
-      --muted: #b7afb2;
-      --red: #d94359;
-      --border: #41363b;
+      --background: #100d18;
+      --card: #1c1629;
+      --card-light: #261d38;
+      --text: #f5efff;
+      --muted: #b8aacb;
+      --purple: #ad75ff;
+      --purple-bright: #d1aaff;
+      --border: #44315e;
+      --shadow: rgba(124, 62, 201, 0.18);
     }
 
     * {
@@ -26,476 +33,482 @@
 
     body {
       margin: 0;
-      background: var(--background);
+      padding: 0;
+      background:
+        radial-gradient(
+          circle at top right,
+          rgba(111, 48, 170, 0.16),
+          transparent 35%
+        ),
+        var(--background);
       color: var(--text);
-      font-family: Arial, sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       line-height: 1.7;
     }
 
     a {
-      color: var(--red);
+      color: var(--purple-bright);
       text-decoration: none;
     }
 
     a:hover {
-      color: #ff8496;
+      color: white;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: auto;
     }
 
     header {
-      padding: 18px 6%;
+      padding: 55px 0 35px;
       border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+      background: linear-gradient(
+        135deg,
+        rgba(76, 37, 119, 0.2),
+        transparent 65%
+      );
     }
 
-    .logo {
-      color: var(--red);
+    .eyebrow {
+      color: var(--purple-bright);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 0.78rem;
       font-weight: bold;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      line-height: 1.05;
+      margin: 12px 0;
       letter-spacing: 2px;
+      overflow-wrap: anywhere;
     }
 
-    .back-link {
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 8px;
-    }
-
-    main {
-      width: 90%;
-      max-width: 1100px;
-      margin: 35px auto 70px;
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 650px;
     }
 
     .hero {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.1fr 0.9fr;
       gap: 35px;
       align-items: center;
-      padding: 25px 0 45px;
+      padding: 35px 0 10px;
     }
 
-    .eyebrow {
-      color: var(--red);
-      font-size: 0.8rem;
-      font-weight: bold;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      font-size: clamp(2.8rem, 7vw, 5rem);
-      line-height: 1.05;
-      margin: 10px 0;
-    }
-
-    h2 {
-      margin-top: 0;
-      font-size: 1.7rem;
-    }
-
-    h2::after {
-      content: "";
-      display: block;
-      width: 55px;
-      height: 3px;
-      background: var(--red);
-      margin-top: 8px;
-    }
-
-    h3 {
-      margin-bottom: 5px;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    .portrait {
-      min-height: 360px;
-      height: 100%;
-      max-height: 560px;
-      position: relative;
-      overflow: hidden;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      background:
-        radial-gradient(ellipse at 50% 30%, #632331, #242428 65%);
-    }
-
-    .portrait img {
+    .hero-image {
       width: 100%;
-      height: 100%;
-      min-height: 360px;
-      max-height: 560px;
-      display: block;
+      max-height: 520px;
       object-fit: contain;
-      position: absolute;
-      inset: 0;
-    }
-
-    .placeholder {
-      min-height: 200px;
-      padding: 25px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      color: var(--muted);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      background: #1e1e22;
-    }
-
-    .portrait .placeholder {
-      height: 100%;
-      min-height: 360px;
-      border: 0;
-      background: transparent;
-    }
-
-    .placeholder strong {
-      color: var(--red);
-      font-size: 1.1rem;
+      display: block;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 12px;
+      box-shadow: 0 12px 35px var(--shadow);
     }
 
     .stats {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 22px;
+      gap: 12px;
+      margin-top: 25px;
     }
 
     .stat {
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 12px;
-      border-radius: 10px;
+      padding: 15px;
+      border-radius: 12px;
+      min-width: 0;
     }
 
-    .stat span {
+    .stat-label {
       display: block;
-      color: var(--muted);
-      font-size: 0.78rem;
+      color: var(--purple-bright);
+      font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
+      margin-bottom: 4px;
     }
 
-    .stat strong {
+    .stat-value {
+      font-weight: bold;
       overflow-wrap: anywhere;
     }
 
-    .section {
-      margin-top: 38px;
+    main {
+      padding: 25px 0 60px;
+    }
+
+    section {
+      margin-top: 45px;
       scroll-margin-top: 20px;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      margin: 0 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title span {
+      color: var(--purple-bright);
     }
 
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
+      border-radius: 15px;
+      padding: 25px;
+      min-width: 0;
     }
 
-    .tag-list {
+    .panel p:first-child {
+      margin-top: 0;
+    }
+
+    .panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .traits {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
-      padding: 0;
-      list-style: none;
+      gap: 10px;
+      margin-top: 20px;
     }
 
-    .tag-list li {
-      border: 1px solid var(--red);
-      color: #ffb5c0;
-      background: #301c22;
-      padding: 6px 12px;
-      border-radius: 999px;
+    .trait {
+      background: var(--card-light);
+      border: 1px solid var(--border);
+      color: var(--purple-bright);
+      padding: 7px 13px;
+      border-radius: 30px;
       font-size: 0.9rem;
     }
 
-    .grid {
+    .ability-grid,
+    .relationship-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
 
-    .mini-card {
+    .info-card {
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 18px;
-      border-radius: 12px;
+      border-radius: 14px;
+      padding: 22px;
       min-width: 0;
     }
 
-    .mini-card p {
-      color: var(--muted);
-      margin-bottom: 0;
+    .info-card h3 {
+      color: var(--purple-bright);
+      margin: 0 0 10px;
+      font-size: 1.1rem;
     }
 
-    .art-grid {
+    .info-card p {
+      color: var(--muted);
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .reference-image {
+      width: 100%;
+      display: block;
+      object-fit: contain;
+      border-radius: 12px;
+      background: var(--card-light);
+      border: 1px solid var(--border);
+      padding: 10px;
+    }
+
+    .gallery {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 15px;
+      gap: 16px;
     }
 
     .artwork {
+      margin: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
       min-width: 0;
     }
 
     .artwork img {
-      display: block;
       width: 100%;
       height: 240px;
       object-fit: contain;
-      background: #1e1e22;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      display: block;
+      padding: 8px;
+      background: #120d1c;
     }
 
-    .artwork .placeholder {
-      min-height: 240px;
-      height: 240px;
-    }
-
-    .artwork p {
-      margin: 7px 0 0;
+    .artwork figcaption {
+      padding: 12px 14px;
       color: var(--muted);
       font-size: 0.9rem;
+      overflow-wrap: anywhere;
+    }
+
+    .placeholder {
+      min-height: 170px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      background:
+        repeating-linear-gradient(
+          135deg,
+          var(--card),
+          var(--card) 12px,
+          var(--card-light) 12px,
+          var(--card-light) 24px
+        );
     }
 
     footer {
-      text-align: center;
-      padding: 25px;
       border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 28px 15px;
       color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer span {
+      color: var(--purple-bright);
     }
 
     @media (max-width: 700px) {
+      header {
+        padding-top: 35px;
+      }
+
       .hero {
         grid-template-columns: 1fr;
+        gap: 25px;
       }
 
-      .portrait {
-        min-height: 300px;
+      .hero-image {
+        max-height: 450px;
       }
 
-      .portrait img,
-      .portrait .placeholder {
-        min-height: 300px;
-      }
-
-      .grid,
-      .art-grid {
+      .ability-grid,
+      .relationship-grid,
+      .gallery {
         grid-template-columns: 1fr;
+      }
+
+      .stats {
+        gap: 9px;
+      }
+
+      .panel {
+        padding: 19px;
       }
 
       .artwork img {
-        height: 300px;
+        height: 280px;
       }
     }
   </style>
-  <link rel="stylesheet" href="page-transitions.css">
-<script src="page-transitions.js" defer></script>
 </head>
 
 <body>
+
   <header>
-    <a class="logo" href="index.html">MY ART PORTFOLIO</a>
-    <a class="back-link" href="characters.html">
-      ← All Characters
-    </a>
+    <div class="container">
+      <div class="eyebrow">Character Database · Team 2</div>
+      <h1 id="character-name">Danuji</h1>
+      <p class="subtitle" id="character-description">
+        A character with mysterious shadow-like arms and the ability to open portals.
+      </p>
+    </div>
   </header>
 
-  <main>
-    <section class="hero" id="top">
+  <main class="container">
+
+    <div class="hero">
       <div>
-        <p class="eyebrow">Character Database</p>
-        <h1 id="character-name">Sentai</h1>
-        <p class="muted" id="character-role">Character role goes here</p>
-        <p id="short-description">
-          Add a short introduction to this character here.
+        <div class="eyebrow">Character Profile</div>
+        <h2 id="character-role">On Team 2</h2>
+
+        <p>
+          Welcome to Danuji's character file. Explore his profile, abilities,
+          history, relationships, and artwork below.
         </p>
 
-        <div class="stats" id="stats"></div>
+        <div class="stats" id="character-stats"></div>
       </div>
 
-      <div class="portrait" id="portrait"></div>
-    </section>
+      <div>
+        <img
+          id="character-portrait"
+          class="hero-image"
+          src="images/danujiarmsport.PNG"
+          alt="Danuji portrait"
+        >
+      </div>
+    </div>
 
-    <section class="section" id="personality">
-      <h2>Personality & Traits</h2>
+    <section id="personality">
+      <h2 class="section-title"><span>01.</span> Personality &amp; Traits</h2>
+
       <div class="panel">
-        <p id="personality-text"></p>
-        <ul class="tag-list" id="traits"></ul>
+        <p id="character-personality"></p>
+        <div class="traits" id="character-traits"></div>
       </div>
     </section>
 
-    <section class="section" id="powers">
-      <h2>Powers & Abilities</h2>
-      <div class="grid" id="abilities"></div>
+    <section id="abilities">
+      <h2 class="section-title"><span>02.</span> Powers &amp; Abilities</h2>
+      <div class="ability-grid" id="character-abilities"></div>
     </section>
 
-    <section class="section" id="lore">
-      <h2>Backstory & Lore</h2>
+    <section id="backstory">
+      <h2 class="section-title"><span>03.</span> Backstory &amp; Lore</h2>
+
       <div class="panel">
-        <p id="backstory"></p>
+        <p id="character-backstory"></p>
       </div>
     </section>
 
-    <section class="section" id="relationships">
-      <h2>Relationships</h2>
-      <div class="grid" id="relationships-grid"></div>
+    <section id="relationships">
+      <h2 class="section-title"><span>04.</span> Relationships</h2>
+      <div class="relationship-grid" id="character-relationships"></div>
     </section>
 
-    <section class="section" id="reference">
-      <h2>Character Reference Sheet</h2>
-      <p class="muted">
-        Design references, outfits, colors, and alternate views.
-      </p>
-      <div id="reference-sheet"></div>
+    <section id="reference">
+      <h2 class="section-title"><span>05.</span> Character Reference Sheet</h2>
+
+      <div class="panel">
+        <img
+          id="character-reference"
+          class="reference-image"
+          src="images/DanujiRef.webp"
+          alt="Danuji character reference sheet"
+          loading="lazy"
+        >
+      </div>
     </section>
 
-    <section class="section" id="gallery">
-      <h2>Artwork Gallery</h2>
-      <p class="muted">
-        Illustrations, sketches, finished pieces, and other artwork.
-      </p>
-      <div class="art-grid" id="art-gallery"></div>
+    <section id="artwork">
+      <h2 class="section-title"><span>06.</span> Artwork Gallery</h2>
+      <div class="gallery" id="character-artwork"></div>
     </section>
+
   </main>
 
   <footer>
-    <p id="footer-text">Character Database • My Art Portfolio</p>
-    <a href="#top">Back to top ↑</a>
+    <p>Character Database · <span id="footer-name">Danuji</span></p>
+    <p>Created with love by JustAArtist ♡</p>
   </footer>
 
   <script>
-    /*
-      EDIT THIS SECTION TO CUSTOMIZE THIS CHARACTER.
-      Keep the quotation marks and commas in place.
-    */
-
     const character = {
       name: "Danuji",
       role: "On Team 2",
       universe: "Your Manga Universe",
       age: "Not added yet",
-      height: "6'4, 193cm",
+      height: "6'4\" (193 cm)",
       pronouns: "He/Him",
-      affiliation: "Not added yet",
+      affiliation: "Team 2",
 
       portrait: "images/danujiarmsport.PNG",
       reference: "images/DanujiRef.webp",
 
       description:
-        "Write a short introduction that tells readers who Sentai is.",
+        "A member of Team 2 whose fighting style revolves around enormous, shadow-like mutated arms and mysterious portals.",
 
       personality:
-        "Describe Sentai's personality, values, flaws, and what motivates him.",
+        "Add Danuji's personality here. Describe how he acts around his teammates, what makes him angry or happy, how he handles difficult situations, and what he hides from other people.",
 
       traits: [
-        "Add a trait",
-        "Add another trait",
-        "Add a third trait"
+        "Team 2",
+        "Shadow Arms",
+        "Portal Abilities"
       ],
 
       abilities: [
         {
-          name: "Ability One",
-          description: "Describe this power and what it can do."
+          name: "Shadow Mutations",
+          description:
+            "Danuji can manifest enormous, shadow-like mutated arms. Their dark, unnatural appearance makes them a distinctive part of his fighting style. Add the exact rules, limits, and origins of this ability here."
         },
         {
-          name: "Ability Two",
-          description: "Describe another power or fighting skill."
+          name: "Portal Creation",
+          description:
+            "Danuji can create portals. Their destinations, range, appearance, and limitations can be described here to match your manga's established rules."
         },
         {
-          name: "Strengths",
-          description: "Describe what this character does particularly well."
+          name: "Combat Style",
+          description:
+            "Describe how Danuji combines his mutated arms and portals during a fight. Does he favor close combat, unexpected attacks, defense, or a different strategy?"
         },
         {
-          name: "Weaknesses",
-          description: "Describe limits, risks, or challenges."
+          name: "Weaknesses & Limitations",
+          description:
+            "Add the drawbacks of his powers here, such as stamina limits, conditions for opening portals, or any weaknesses that are actually part of his character."
         }
       ],
 
       backstory:
-        "Write the character's history here. You can include their childhood, important events, goals, secrets, and place in the main story.",
+        "Danuji is a member of Team 2. His history, the origin of his mutated arms, and how he discovered his portal abilities can be added here. Replace this starter text with his confirmed backstory and role in the main plot.",
 
       relationships: [
         {
-          name: "Friend",
-          role: "Friend",
-          description: "Describe this relationship."
+          name: "Team 2",
+          role: "Teammates",
+          description:
+            "Add how Danuji gets along with the other members of Team 2, including his closest friends and any disagreements."
         },
         {
-          name: "Rival",
-          role: "Rival",
-          description: "Describe this relationship."
+          name: "Rivals & Enemies",
+          role: "Conflict",
+          description:
+            "Add Danuji's rivalries, enemies, or important conflicts here."
         }
       ],
 
       artwork: [
         {
-          title: "Artwork One",
-          image: "images/danuji-art-1.png"
+          title: "Danuji Portrait",
+          image: "images/danujiarmsport.PNG"
         },
         {
-          title: "Artwork Two",
-          image: ""
+          title: "Danuji Reference Sheet",
+          image: "images/DanujiRef.webp"
         },
         {
-          title: "Artwork Three",
+          title: "More Artwork Coming Soon",
           image: ""
         }
       ]
     };
 
-    /*
-      YOU SHOULDN'T NEED TO EDIT THE CODE BELOW THIS LINE.
-    */
+    function showImage(element, source, alt) {
+      element.src = source;
+      element.alt = alt;
 
-    function showImage(container, src, alt, fallbackTitle) {
-      container.replaceChildren();
-
-      if (!src) {
-        showPlaceholder(container, fallbackTitle);
-        return;
-      }
-
-      const img = document.createElement("img");
-      img.src = src;
-      img.alt = alt;
-
-      img.onerror = () => {
-        showPlaceholder(container, fallbackTitle);
+      element.onerror = function () {
+        this.style.display = "none";
       };
-
-      container.appendChild(img);
-    }
-
-    function showPlaceholder(container, title) {
-      container.replaceChildren();
-
-      const placeholder = document.createElement("div");
-      placeholder.className = "placeholder";
-
-      const heading = document.createElement("strong");
-      heading.textContent = title;
-
-      const note = document.createElement("span");
-      note.textContent = "Artwork will appear here when you add an image.";
-
-      placeholder.append(heading, note);
-      container.appendChild(placeholder);
     }
 
     function addTextCard(container, title, description) {
       const card = document.createElement("article");
-      card.className = "mini-card";
+      card.className = "info-card";
 
       const heading = document.createElement("h3");
       heading.textContent = title;
@@ -503,100 +516,164 @@
       const paragraph = document.createElement("p");
       paragraph.textContent = description;
 
-      card.append(heading, paragraph);
+      card.appendChild(heading);
+      card.appendChild(paragraph);
       container.appendChild(card);
     }
 
-    document.title = character.name + " | Character Profile";
-    document.getElementById("character-name").textContent =
-      character.name;
-    document.getElementById("character-role").textContent =
-      character.role + " • " + character.universe;
-    document.getElementById("short-description").textContent =
-      character.description;
-    document.getElementById("personality-text").textContent =
-      character.personality;
-    document.getElementById("backstory").textContent =
-      character.backstory;
-    document.getElementById("footer-text").textContent =
-      character.name + " • Character Database";
+    function renderCharacter() {
+      document.title = `${character.name} | Character Database`;
 
-    showImage(
-      document.getElementById("portrait"),
-      character.portrait,
-      character.name + " portrait",
-      "Portrait Coming Soon"
-    );
+      document.getElementById("character-name").textContent =
+        character.name;
 
-    const stats = document.getElementById("stats");
+      document.getElementById("character-role").textContent =
+        character.role;
 
-    [
-      ["Age", character.age],
-      ["Height", character.height],
-      ["Pronouns", character.pronouns],
-      ["Affiliation", character.affiliation]
-    ].forEach(([label, value]) => {
-      const box = document.createElement("div");
-      box.className = "stat";
+      document.getElementById("character-description").textContent =
+        character.description;
 
-      const small = document.createElement("span");
-      small.textContent = label;
+      document.getElementById("footer-name").textContent =
+        character.name;
 
-      const strong = document.createElement("strong");
-      strong.textContent = value;
+      document.getElementById("character-personality").textContent =
+        character.personality;
 
-      box.append(small, strong);
-      stats.appendChild(box);
-    });
-
-    character.traits.forEach(trait => {
-      const item = document.createElement("li");
-      item.textContent = trait;
-      document.getElementById("traits").appendChild(item);
-    });
-
-    character.abilities.forEach(ability => {
-      addTextCard(
-        document.getElementById("abilities"),
-        ability.name,
-        ability.description
-      );
-    });
-
-    character.relationships.forEach(person => {
-      addTextCard(
-        document.getElementById("relationships-grid"),
-        person.name + " — " + person.role,
-        person.description
-      );
-    });
-
-    showImage(
-      document.getElementById("reference-sheet"),
-      character.reference,
-      character.name + " reference sheet",
-      "Reference Sheet Coming Soon"
-    );
-
-    character.artwork.forEach((piece, index) => {
-      const figure = document.createElement("figure");
-      figure.className = "artwork";
-
-      const media = document.createElement("div");
+      document.getElementById("character-backstory").textContent =
+        character.backstory;
 
       showImage(
-        media,
-        piece.image,
-        character.name + " - " + piece.title,
-        "Artwork " + (index + 1) + " Coming Soon"
+        document.getElementById("character-portrait"),
+        character.portrait,
+        `${character.name} portrait`
       );
 
-      const caption = document.createElement("p");
-      caption.textContent = piece.title;
+      showImage(
+        document.getElementById("character-reference"),
+        character.reference,
+        `${character.name} reference sheet`
+      );
 
-      figure.append(media, caption);
-      document.getElementById("art-gallery").appendChild(figure);
-    });
+      const statsContainer =
+        document.getElementById("character-stats");
+
+      statsContainer.replaceChildren();
+
+      const stats = [
+        ["Age", character.age],
+        ["Height", character.height],
+        ["Pronouns", character.pronouns],
+        ["Affiliation", character.affiliation],
+        ["Universe", character.universe],
+        ["Team", character.role]
+      ];
+
+      stats.forEach(([label, value]) => {
+        const stat = document.createElement("div");
+        stat.className = "stat";
+
+        const statLabel = document.createElement("span");
+        statLabel.className = "stat-label";
+        statLabel.textContent = label;
+
+        const statValue = document.createElement("span");
+        statValue.className = "stat-value";
+        statValue.textContent = value;
+
+        stat.append(statLabel, statValue);
+        statsContainer.appendChild(stat);
+      });
+
+      const traitsContainer =
+        document.getElementById("character-traits");
+
+      traitsContainer.replaceChildren();
+
+      character.traits.forEach((traitText) => {
+        const trait = document.createElement("span");
+        trait.className = "trait";
+        trait.textContent = traitText;
+        traitsContainer.appendChild(trait);
+      });
+
+      const abilitiesContainer =
+        document.getElementById("character-abilities");
+
+      abilitiesContainer.replaceChildren();
+
+      character.abilities.forEach((ability) => {
+        addTextCard(
+          abilitiesContainer,
+          ability.name,
+          ability.description
+        );
+      });
+
+      const relationshipsContainer =
+        document.getElementById("character-relationships");
+
+      relationshipsContainer.replaceChildren();
+
+      character.relationships.forEach((relationship) => {
+        const card = document.createElement("article");
+        card.className = "info-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = relationship.name;
+
+        const role = document.createElement("p");
+        role.textContent = relationship.role;
+        role.style.color = "var(--purple-bright)";
+        role.style.marginBottom = "10px";
+
+        const description = document.createElement("p");
+        description.textContent = relationship.description;
+
+        card.append(heading, role, description);
+        relationshipsContainer.appendChild(card);
+      });
+
+      const artworkContainer =
+        document.getElementById("character-artwork");
+
+      artworkContainer.replaceChildren();
+
+      character.artwork.forEach((art) => {
+        const figure = document.createElement("figure");
+        figure.className = "artwork";
+
+        if (art.image) {
+          const image = document.createElement("img");
+          image.src = art.image;
+          image.alt = art.title;
+          image.loading = "lazy";
+
+          image.onerror = function () {
+            const placeholder = document.createElement("div");
+            placeholder.className = "placeholder";
+            placeholder.textContent = "Image not found";
+
+            this.replaceWith(placeholder);
+          };
+
+          figure.appendChild(image);
+        } else {
+          const placeholder = document.createElement("div");
+          placeholder.className = "placeholder";
+          placeholder.textContent = "Artwork coming soon ♡";
+          figure.appendChild(placeholder);
+        }
+
+        const caption = document.createElement("figcaption");
+        caption.textContent = art.title;
+
+        figure.appendChild(caption);
+        artworkContainer.appendChild(figure);
+      });
+    }
+
+    renderCharacter();
   </script>
+
 </body>
 </html>
